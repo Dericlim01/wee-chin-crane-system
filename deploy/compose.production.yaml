@@ -1,0 +1,24 @@
+# Merge ONLY with root compose.yaml; requires Compose v2.24.4+ (!reset).
+services:
+  db:
+    image: ${PRODUCTION_POSTGRES_IMAGE:?Set an immutable PostgreSQL 17 reference}
+    platform: ${PRODUCTION_PLATFORM:?Set linux/arm64 for the Pi}
+    pull_policy: never
+  migrate:
+    build: !reset null
+    image: ${PRODUCTION_API_IMAGE:?Set an immutable API reference}
+    platform: ${PRODUCTION_PLATFORM:?Set the target platform}
+    pull_policy: never
+  api:
+    build: !reset null
+    image: ${PRODUCTION_API_IMAGE:?Set an immutable API reference}
+    platform: ${PRODUCTION_PLATFORM:?Set the target platform}
+    pull_policy: never
+  web:
+    build: !reset null
+    image: ${PRODUCTION_WEB_IMAGE:?Set an immutable web reference}
+    platform: ${PRODUCTION_PLATFORM:?Set the target platform}
+    pull_policy: never
+volumes:
+  fleet_db:
+    external: true

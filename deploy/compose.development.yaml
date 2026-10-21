@@ -1,0 +1,22 @@
+# New isolated development database; legacy compose.dev.yaml is retained unchanged.
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DEV_DATABASE_NAME:?Set DEV_DATABASE_NAME}
+      POSTGRES_USER: ${DEV_DATABASE_USER:?Set DEV_DATABASE_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a development-only password}
+    ports: ["127.0.0.1:${DEV_DB_PORT:-55433}:5432"]
+    volumes: ["development_db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+    security_opt: [no-new-privileges:true]
+volumes:
+  development_db:
+    name: ${DEV_DB_VOLUME_NAME:?Set the explicit development volume name}
+    labels: {fleet.environment: development}

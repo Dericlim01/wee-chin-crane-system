@@ -1,0 +1,46 @@
+{
+  "name": "wee-chin-fleet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc --noEmit && vite build --config frontend/vite.config.ts && tsc -p tsconfig.server.json",
+    "start": "node --env-file=.env dist/server/index.js",
+    "migrate": "tsx --env-file=.env backend/src/migrate.ts",
+    "admin:create": "tsx --env-file=.env backend/src/create-admin.ts",
+    "test": "node scripts/test-application.mjs --disposable",
+    "test:recovery": "node --test tests/recovery-tools.test.mjs",
+    "test:release-tools": "node --test tests/release-tools.test.mjs",
+    "verify:release": "node scripts/verify-release.mjs --disposable",
+    "test:integration": "node scripts/test-integration.mjs",
+    "test:environment-tools": "node --test tests/environment-tools.test.mjs",
+    "verify:production": "node scripts/verify-release.mjs --disposable --production-layout"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "connect-pg-simple": "^10.0.0",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/connect-pg-simple": "^7.0.3",
+    "@types/express": "^5.0.3",
+    "@types/express-session": "^1.18.2",
+    "@types/node": "^24.3.0",
+    "@types/pg": "^8.15.5",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@types/supertest": "^6.0.3",
+    "@vitejs/plugin-react": "^5.0.2",
+    "supertest": "^7.1.4",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.4"
+  }
+}

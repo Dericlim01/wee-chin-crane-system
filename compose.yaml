@@ -1,0 +1,78 @@
+x-logging: &bounded-logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+services:
+  db:
+    logging: *bounded-logs
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fleet
+      POSTGRES_USER: fleet
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - fleet_db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U fleet -d fleet"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # PostgreSQL's official entrypoint initializes ownership then runs as postgres.
+    security_opt: [no-new-privileges:true]
+  migrate:
+    logging: *bounded-logs
+    build: {context: ., dockerfile: deploy/Dockerfile, target: api, args: {RELEASE_REVISION: "${RELEASE_REVISION:-unversioned}"}}
+    command: [node, dist/server/migrate.js]
+    environment: &api-env
+      NODE_ENV: production
+      DATABASE_URL: postgres://fleet:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/fleet
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET}
+      APP_ORIGIN: ${APP_ORIGIN:?Set the exact HTTPS origin}
+    depends_on:
+      db: {condition: service_healthy}
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+  api:
+    logging: *bounded-logs
+    build: {context: ., dockerfile: deploy/Dockerfile, target: api, args: {RELEASE_REVISION: "${RELEASE_REVISION:-unversioned}"}}
+    restart: unless-stopped
+    environment: *api-env
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  web:
+    logging: *bounded-logs
+    build: {context: ., dockerfile: deploy/Dockerfile, target: web, args: {RELEASE_REVISION: "${RELEASE_REVISION:-unversioned}"}}
+    restart: unless-stopped
+    ports:
+      - "${PRIVATE_BIND_IP:?Set an explicit LAN or loopback address}:${HTTPS_PORT:-443}:8443"
+    environment:
+      FLEET_HOSTNAME: ${FLEET_HOSTNAME:?Set the internal hostname}
+      NGINX_ENVSUBST_FILTER: ^FLEET_HOSTNAME$$
+      NGINX_ENVSUBST_OUTPUT_DIR: /tmp/conf.d
+    volumes:
+      - ${CERT_DIR:?Set a certificate directory}:/etc/nginx/certs:ro
+    tmpfs: [/tmp]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/health]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  fleet_db:
+    name: ${DB_VOLUME_NAME:?Set the persistent database volume name}

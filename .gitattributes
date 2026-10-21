@@ -1,0 +1,4 @@
+# Preserve reviewed bytes, including immutable migrations and binary assets.
+* -text
+# Linux shell entrypoints must use LF on every checkout.
+*.sh text eol=lf
