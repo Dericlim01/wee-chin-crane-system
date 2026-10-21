@@ -1,0 +1,55 @@
+name: Verification
+
+on:
+  pull_request:
+  push:
+    branches: [main, int, prod]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verification-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, tooling and isolated integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    env:
+      NPM_CONFIG_AUDIT: 'false'
+      NPM_CONFIG_FUND: 'false'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check Docker prerequisites
+        run: |
+          node --version
+          npm --version
+          docker version --format '{{.Server.Os}}/{{.Server.Arch}}'
+          docker compose version
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Type checks and production build
+        run: npm run build
+      - name: Environment safety guards
+        run: npm run test:environment-tools
+      - name: Recovery tooling guards
+        run: npm run test:recovery
+      - name: Release tooling guards
+        run: npm run test:release-tools
+      - name: Application integration with a fresh attested database
+        run: npm run test:integration -- --disposable
+      - name: Confirm immutable inputs are unchanged
+        run: git diff --quiet -- migrations package.json package-lock.json

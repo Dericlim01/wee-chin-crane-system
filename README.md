@@ -4,7 +4,7 @@ Current environment/release instructions: [separated development, integration an
 
 Private company fleet-management app through Phase 6C; see [ROADMAP.md](ROADMAP.md). Vehicle records, documents/renewal history, persistent in-app expiry reminders, manual WhatsApp sharing, completed maintenance with exact parts used, office repairs, breakdown triage, jobs, worker/vehicle assignments, actual work sessions with explicit location updates, and read-only daily/worker reports with protected CSV export are implemented. Private deployment and recovery instructions are in [DEPLOYMENT.md](DEPLOYMENT.md) and [RECOVERY.md](RECOVERY.md); actual results are in [VERIFICATION.md](VERIFICATION.md). Native Pi verification and live deployment remain pending. There is no public registration or default account.
 
-Initial source-baseline review: [exact proposed files, exclusions and reproducibility](docs/git-baseline.md). Nothing is staged or committed.
+Initial reviewed baseline: `b847cab88fb04f52a9f706524ad0225b42c4e841` (107 files). The [baseline review](docs/git-baseline.md) retains the historical inventory and private-file exclusions. See [clean-checkout and CI verification](docs/environments.md#clean-checkout-and-github-actions) for current commands; the first hosted CI run remains pending.
 
 ## Current structure and command index
 
@@ -18,6 +18,7 @@ scripts/           Node development, guarded tests, production checks, recovery
 deploy/           Dockerfile, Nginx, separate environment definitions
 tests/            API/database regressions and focused operational guards
 docs/             Audit/history, boundaries, modularity/platform assessment, environments
+.github/workflows/ Pull-request and main/int/prod verification; no publication/deployment
 compose.yaml       Root deployment definition; production override stays under deploy/
 ~~~
 
@@ -29,8 +30,9 @@ Built output remains dist/client and dist/server. Browser → private HTTPS Ngin
 | Automated verification + types/build | npm run test:integration -- --disposable | Generates its own attested Docker database; never targets development |
 | Current production/restore rehearsal | npm run verify:production | Generates two disposable Docker environments; loopback port 9443 free |
 | Optional desktop/phone browser checks | npm run verify:production -- --browser | Existing Chromium executable, separate temporary browser profile; no install |
-| Focused non-database guards | npm run test:environment-tools; npm run test:recovery; npm run test:release-tools | No database reset; no lint command or CI is present |
+| Focused non-database guards | npm run test:environment-tools; npm run test:recovery; npm run test:release-tools | No database reset; no lint command exists; CI runs these guards |
 | Type/production compilation | npm run build | Also executed inside isolated integration/image builds |
+| GitHub Actions | .github/workflows/verify.yml | PRs and pushes to main/int/prod; Node 24 + isolated Docker integration, no company secrets |
 | Private startup/recovery/release | See [environments](docs/environments.md), [deployment](DEPLOYMENT.md), [recovery](RECOVERY.md) | Provisioned immutable release/storage/secrets; operator authorization required |
 
 On this Windows workstation substitute node D:\nodejs\node_modules\npm\bin\npm-cli.js for npm. Bare npm test is an internal cluster-attested entrypoint. Historical phase commands below are records, not current setup instructions. [Shared candidates/platform constraints](docs/shared-core-candidates.md) remain an assessment, with no unpublished dependency adoption. [Human acceptance](ACCEPTANCE.md) is pending separately from automation.
@@ -115,7 +117,7 @@ node --env-file=.env.deploy scripts/production-check.mjs
 docker compose --env-file .env.deploy -p fleet up -d --no-build --wait --wait-timeout 180
 ```
 
-Only Nginx publishes the explicit private HTTPS address; it serves production frontend assets and same-origin /api. API/web stay unprivileged/read-only with dropped capabilities; readiness and migration failure gates remain. Full preflight and migration startup reject a database schema ahead of the selected image. Upgrades require verified backup, migration compatibility review and controlled write downtime; never delete volumes or automatically run down migrations. Native Pi/network/phone/human acceptance remain pending. Current Git is unborn, so owner-authorized versioning is needed before creating a real release.
+Only Nginx publishes the explicit private HTTPS address; it serves production frontend assets and same-origin /api. API/web stay unprivileged/read-only with dropped capabilities; readiness and migration failure gates remain. Full preflight and migration startup reject a database schema ahead of the selected image. Upgrades require verified backup, migration compatibility review and controlled write downtime; never delete volumes or automatically run down migrations. Native Pi/network/phone/human acceptance remain pending. A reviewed baseline commit now exists; selecting a release still requires candidate verification, native Pi and company acceptance gates.
 
 ## Security and operational limits
 

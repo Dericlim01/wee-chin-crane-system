@@ -94,3 +94,9 @@ Development, attested disposable integration tests and immutable production over
 ## Repository improvement Phase 5 — final regression and operational documentation
 
 Current tests/types/build, stale-path/command checks, isolated production HTTPS/runtime/persistence/failure gates and independent-environment restoration. Optional existing-browser desktop/phone checks; preserve all application contracts, secrets, storage and prior ARM64 history. Correct authoritative recovery commands, document current boundaries and proposed reviewed main/int/prod promotion without creating branches or CI. Actual results/limitations: VERIFICATION.md. Human acceptance and native Pi/company gates remain pending. No business feature, commit, push, publication or deployment.
+
+## Repository improvement Phase 6 — committed clean checkout and CI
+
+Verify baseline b847cab88fb04f52a9f706524ad0225b42c4e841 in a local-only disposable Git clone, without ignored settings/storage/dependencies. Installation, types/build, 165 application and 18 tooling tests pass using the attested integration runner. Add a small read-only SHA-pinned GitHub Actions job for PRs and main/int/prod pushes; the first hosted run remains pending until separately authorized publication. Exact commands, isolation and manual HTTPS/independent-restore release gates: docs/environments.md; current evidence: VERIFICATION.md. No business/dependency/schema/permission changes, commit, push or deployment in this phase.
+
+Next proposed repository/UI scope (not started): reproduce and fix the documented phone My assignments action-row and My report heading clipping, with focused desktop/phone and worker-access regression checks. Keep native Pi/company acceptance as separately authorized Phase 7B. No lint adoption, security-policy change or production-readiness claim is bundled.

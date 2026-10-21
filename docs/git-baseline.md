@@ -1,5 +1,7 @@
 # Proposed initial Git baseline — review before staging
 
+Current status (21 October 2026): this historical 107-file proposal was reviewed, staged and committed as `b847cab88fb04f52a9f706524ad0225b42c4e841`, with message `Initial baseline of private fleet application and operational tooling`. The unborn/index statements below describe preparation at the time, not the current repository. Subsequent CI/documentation changes require their own review; they do not change this initial inventory. Current clean-checkout verification is documented in [the environment handbook](environments.md#clean-checkout-and-github-actions) and [VERIFICATION.md](../VERIFICATION.md).
+
 Initial review: 20 October 2026; line-ending policy finalized 21 October 2026. This is a prospective-source inventory and setup/reproducibility review, not a commit, clean Git checkout, release or production-readiness declaration. No staging, commits or Git ref/config changes are authorized in the application repository. The 21 October disposable Git check uses unreferenced objects/worktree restoration without staging or committing.
 
 ## Actual Git state

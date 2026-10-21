@@ -86,7 +86,7 @@ DB health gates the one-shot migration job; successful migrations gate API, and 
 
 ## Release, upgrade and rollback
 
-**Current release blocker:** main is unborn and source files are untracked. A real source release cannot be identified until the owner separately authorizes reviewing/versioning the secret-free application. No commit is created by this task. Disposable verification revisions are explicitly fixture identities, not release commits.
+The reviewed initial source baseline is `b847cab88fb04f52a9f706524ad0225b42c4e841` (107 files, committed 21 October 2026). Select and verify an explicitly approved candidate before building release artifacts; a source commit or passing CI alone does not authorize deployment. Disposable verification revision labels remain fixture identities, not release tags.
 
 After a clean reviewed commit exists, build on a controlled builder with working ARM64 support (or natively on the Pi), never by rebuilding during live startup:
 
@@ -118,13 +118,13 @@ Application rollback is permitted only when the selected artifact recognizes the
 
 ## Source approval and main/int/prod promotion
 
-These names describe a proposed operator-reviewed process, not branches, CI or protection rules created by this task. Actual state is unborn main, no committed baseline, no int/prod branch and no CI; inspect actual refs and owner policy before adopting names. The source fingerprint and fixture image labels used for workstation evidence are not release tags.
+These names describe an operator-reviewed process, not branch/protection settings configured here. Main contains the reviewed baseline; no int/prod branch or release tag is created by this work. The proposed verification workflow covers PRs and pushes to main/int/prod after owner review and publication, with its first hosted run pending. Inspect actual refs and owner policy before promoting candidates. Earlier source fingerprints and fixture image labels are not release tags.
 
-1. Separately review and authorize a secret-free committed baseline. Keep unfinished work on feature branches. main should contain reviewed releasable changes; an optional int branch/environment may combine candidates for integration only, using integration credentials/storage. Neither a green local test nor an int merge authorizes production.
-2. Select an explicit clean release candidate from approved main/reviewed feature commits, including required dependencies and ordered migrations. Do not merge the whole integration branch to promote one feature. If int contains unfinished work, create a candidate from a known approved base and apply only reviewed self-contained commits; rerun the entire candidate verification. This is an operator process, not an existing feature-flag system. Current untracked files cannot support selective promotion until versioned/reviewed.
+1. Start from the reviewed committed baseline and review subsequent commits. Keep unfinished work on feature branches. main should contain reviewed releasable changes; an optional int branch/environment may combine candidates for integration only, using integration credentials/storage. Neither a green local test nor an int merge authorizes production.
+2. Select an explicit clean release candidate from approved main/reviewed feature commits, including required dependencies and ordered migrations. Do not merge the whole integration branch to promote one feature. If int contains unfinished work, create a candidate from a known approved base and apply only reviewed self-contained commits; rerun the entire candidate verification. This is an operator process, not an existing feature-flag system. Uncommitted work is not part of a release candidate; review and version each selected change before promotion.
 3. Record the exact candidate commit and tree, require a clean working tree and lockfile, review schema/backward compatibility, run isolated tests/types/build/production/restore checks and record any remaining architecture/company gates. Audit source scope; do not select individual image layers or deploy a mixed source tree.
 4. Only after required reviews/acceptance, create an approved immutable release tag/manifest and exact API/web/PostgreSQL image references. Build once for the target architecture; promote the checksummed same bundle through acceptance and eventual production, with distinct environment secrets/storage. An optional prod ref records the exact approved release; do not merge unrelated main/int changes or rebuild a floating tag during promotion.
-5. Record operator, revision/tag, artifact checksums, image IDs/digests, migration names/checksums, test/restore evidence, approvals, deployed volume/project and rollback compatibility. Branch protection/review/CI and registry access are owner decisions; none is configured or claimed here. No current production-ready release exists.
+5. Record operator, revision/tag, artifact checksums, image IDs/digests, migration names/checksums, test/restore evidence, approvals, deployed volume/project and rollback compatibility. The workflow adds verification only; branch protection, review requirements, hosted execution and registry access remain owner decisions and are not configured here. No current production-ready release exists.
 
 ## Backup, recovery inputs and storage migration
 
@@ -146,6 +146,8 @@ Choose a trusted office/phone certificate: a managed private CA with secure root
 
 Still required: real Pi OS/64-bit architecture, approved protected storage/mounts and capacity, actual hostname/LAN IP, VPN/DNS/app-only routing, certificate approach/renewal owner, backup destination/retention/monitoring/recovery targets, native ARM64 full-stack/restore/reboot/power tests, physical-phone GPS/manual WhatsApp and human acceptance. Workstation builds/emulation do not establish native Pi or company readiness. Runtime/migration DB-role separation remains an explicit audit proposal, not silently changed here.
 
+Historical note: the next two verification sections record 20 October 2026, before the initial commit. Their unborn-main statements describe that earlier state; see [clean-checkout and GitHub Actions](#clean-checkout-and-github-actions) for current source and CI status.
+
 ## Verification of this configuration
 
 On 20 October 2026 the isolated integration runner passed 165 application tests, 3 recovery guards, 2 release guards, 12 environment guards, type checks and production build. The production-layout rehearsal passed Linux amd64 image/startup/security/persistence checks and exact 31-table restoration with independently expected reports/CSV. Separate development runtime confirmed a loopback-only API. ARM64 API/web image builds and limited emulated dependency/Nginx probes passed; the historical exec-format failure is retained, and full ARM64/native Pi checks remain pending. [VERIFICATION.md](../VERIFICATION.md) records exact evidence and limits.
@@ -164,3 +166,67 @@ The integration runner creates and cleans its own project/data. The production r
 Current-tree verification on 20 October 2026 passed 165 application tests plus 18 tooling guards, types/build, current amd64 production HTTPS/persistence/failure gates and exact 31-table restoration into a second project/volume/cluster with fresh credentials. Optional existing-Chromium desktop/phone-sized checks captured 36 screenshots and GPS-denial text preservation. A pre-existing cramped/clipped phone action/heading layout concern remains documented; these checks do not establish physical-phone or human acceptance. See the final section of [VERIFICATION.md](../VERIFICATION.md) for exact evidence, introduced documentation correction, separate existing findings and cleanup.
 
 Repeat with the existing browser (optional): npm run verify:production -- --browser, or the Windows launcher equivalent already documented. Source/SQL/config/dependency contracts remain unchanged. Ready for owner review, secret-free baseline/versioning and a separately authorized native-Pi rehearsal; not a production-ready release. Main remains unborn and all company/network/off-device/phone/human gates remain pending. No commit, publication or deployment was performed.
+
+## Clean-checkout and GitHub Actions
+
+The initial committed baseline is b847cab88fb04f52a9f706524ad0225b42c4e841. Unlike the earlier prospective-source copy, the 21 October 2026 check used a real local Git clone of that commit. No project remote was contacted. The clone contained exactly its 107 tracked files; all bytes, including eleven migrations and the LF Nginx shell helper, matched the approved commit. No real .env, .local snapshots, prior node_modules, dist, certificates, database data or backups were copied.
+
+To repeat locally, start from the reviewed main revision in a new shell without database, PostgreSQL, Compose, backup or platform overrides. Do not unset settings in an existing operator shell and accidentally reuse it for production. Docker Engine must be running Linux containers with Compose v2.24.4+; Node 24 and npm must already be installed. Internet access to the public npm registry and public base images is required; company connectivity and private registry credentials are not required. The existing native esbuild install hook runs normally during npm ci; the locked platform-specific packages support the tested Windows/x64 and Linux/amd64 builds.
+
+PowerShell, from the existing local source root:
+
+~~~powershell
+$source = (Get-Location).Path
+$revision = git rev-parse --verify HEAD
+if ($LASTEXITCODE -ne 0) { throw 'No committed source revision' }
+$verificationRoot = Join-Path ([IO.Path]::GetTempPath()) ('fleet-clean-checkout-' + [guid]::NewGuid())
+$checkout = Join-Path $verificationRoot 'source'
+New-Item -ItemType Directory -Path $verificationRoot | Out-Null
+git clone --no-hardlinks --single-branch --branch main -- $source $checkout
+if ($LASTEXITCODE -ne 0) { throw 'Local clone failed' }
+if ((git -C $checkout rev-parse HEAD) -ne $revision) { throw 'Selected main revision differs; stop' }
+Set-Location $checkout
+# Never copy .env or existing dependencies/storage into this checkout.
+# Empty, new npm config/cache paths prevent private npm settings being required.
+$env:NPM_CONFIG_USERCONFIG = Join-Path $verificationRoot 'npm-user-empty.conf'
+$env:NPM_CONFIG_GLOBALCONFIG = Join-Path $verificationRoot 'npm-global-empty.conf'
+$env:NPM_CONFIG_CACHE = Join-Path $verificationRoot 'npm-cache'
+New-Item -ItemType File -Path $env:NPM_CONFIG_USERCONFIG,$env:NPM_CONFIG_GLOBALCONFIG | Out-Null
+~~~
+
+On Linux the equivalent local-only clone is git clone --no-hardlinks --single-branch --branch main -- /absolute/local/source /new/disposable/path/source. Verify the selected commit before running checks. On either platform, run the following from the new clone, stopping at the first nonzero exit:
+
+~~~sh
+npm ci
+npm run build
+npm run test:environment-tools
+npm run test:recovery
+npm run test:release-tools
+npm run test:integration -- --disposable
+git diff --quiet -- migrations package.json package-lock.json
+git status --porcelain
+~~~
+
+On this Windows workstation use node D:\nodejs\node_modules\npm\bin\npm-cli.js in place of npm. No Windows path is used by CI or application scripts. The build includes frontend/backend/test type checks. The standalone guard suites contain 12 environment, 3 recovery and 3 release tests; the integration command repeats those guards, runs 165 application tests against its fresh attested PostgreSQL 17 cluster, and runs the Linux types/build. These repeated guards are not additional distinct tests. The clean clone must finish with no tracked/untracked changes; generated dist/node_modules/.local are ignored.
+
+The verification on 21 October used fresh empty private npm user/global config files and a new cache, with ordinary TLS and NPM_CONFIG_AUDIT=false/NPM_CONFIG_FUND=false. No advisory or lint pass is claimed. Protect the new scratch/evidence directories (Windows owner/SYSTEM ACLs, Linux mode 700) before storing integration logs. After verifying result.json reports passed/cleaned/imageCleaned=true, return to the original source and remove only the exact owned scratch directory. Inspect an interrupted run's exact project and volume label before completing cleanup; never use broad prune or volume cleanup. No development or production target can be selected through the integration runner.
+
+### Automatic CI
+
+[.github/workflows/verify.yml](../.github/workflows/verify.yml) defines one 35-minute-bounded verification job on GitHub-hosted ubuntu-24.04, triggered by pull requests (all target branches) and pushes to main, int and prod. PRs use the normal pull_request merge context, never pull_request_target. Superseded runs on the same workflow/ref may be cancelled; the runner VM is disposable, and no production resource is reachable through configured secrets or mounts. No branch, protection or remote setting is created by this file.
+
+The job installs Node 24, runs npm ci, the build/types, all three tooling commands and the same disposable integration command above, then checks migration/package/lock inputs remain unchanged. It uses Docker Compose rather than a GitHub PostgreSQL service so the existing unique private-host URL, generated credentials and pg_control_system attestation safeguards remain intact. Database ports are not published; no arbitrary TEST_DATABASE_URL is accepted. Its test containers are unprivileged, have no Docker socket/source mounts and use only their fresh cluster. Docker access is limited to the hosted runner's disposable engine.
+
+Repository permissions are contents: read; checkout does not persist credentials. There are no production secrets, private .env inputs, environment approvals, artifact/cache uploads, image publication or deployment steps. Automatic npm caching is explicitly disabled. Test failure bodies that might contain session/CSRF values remain suppressed by the existing application runner; .local evidence is not uploaded. A forced job termination may interrupt runner-level cleanup, so hosted VM disposal is the final isolation boundary. Local invocations still require successful owned-resource cleanup.
+
+Action pins were checked against the official release pages on 21 October 2026: [checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), commit 3d3c42e5aac5ba805825da76410c181273ba90b1, and [setup-node v7.1.0](https://github.com/actions/setup-node/releases/tag/v7.1.0), commit 949feb2413d6458794dcd2491c4babbbce0c15c1. Both action definitions use Node 24. Review future pin changes against their releases; do not substitute floating tags. Application dependency declarations and package-lock.json are unchanged. Ubuntu runner image, Node 24 patch version and source-built Docker base tags can advance; this CI is not bit-for-bit release-artifact reproducibility.
+
+The workflow and its local verification require repository review. Its first hosted GitHub run remains pending until separately authorized publication; a local commit, passing commands and syntax inspection do not establish a hosted pass or configured branch protection.
+
+### Separate release gates
+
+Full production API/Nginx HTTPS, session/proxy/CSRF checks, persistence/failure gates, complete database backup/independent restoration and report totals remain an operator-run local release gate: npm run verify:production. Optional existing-browser desktop/phone checks use npm run verify:production -- --browser. They are not automatic or workflow_dispatch jobs in this CI; use a fresh disposable target and retain restricted evidence according to [DEPLOYMENT.md](../DEPLOYMENT.md) and [RECOVERY.md](../RECOVERY.md). The 3 recovery tooling tests alone do not prove a restored current release. Repeat the full gate for each selected release candidate.
+
+No lint framework/command exists. Full native ARM64/Pi, company LAN/VPN/DNS/firewall access, certificate trust/renewal, reboot/power/storage behavior, off-device recovery, physical-phone GPS/manual WhatsApp and staff acceptance remain pending. Preserve the historical ARM64 exec-format failure and later emulated evidence; no ARM64 or production/restore/browser run is newly credited by this clean-checkout/CI task.
+
+The next proposed UI scope is the separately documented phone My assignments action-row clipping and My report heading clipping: reproduce with fixture data at phone widths and on an actual phone, adjust wrapping/viewport layout without changing business contracts, and rerun the affected worker/permission/form workflows and desktop regressions. No phone-layout change or Pi work is included here.
