@@ -6,3 +6,16 @@
 .job-register{display:grid;gap:14px}.job-card{border:1px solid #d8e1dd;border-radius:8px;padding:18px;margin:12px 0;overflow-wrap:anywhere}.job-picker{min-width:0;border:1px solid #d8e1dd;border-radius:8px;padding:16px}.job-resource{align-items:flex-start;margin:12px 0}.job-resource small{white-space:normal}.job-card .notice{display:inline-block;margin-left:10px}fieldset input{max-width:100%}
 
 @media(min-width:761px){.sidebar nav{overflow-y:auto;min-height:0}.sidebar-foot{flex-shrink:0}.job-picker button{white-space:normal;overflow-wrap:anywhere}}
+
+/* Job/work/report controls wrap within their panel; wide tables keep their own scrolling. */
+.workflow-panel{min-width:0;overflow-wrap:anywhere}
+.workflow-panel .actions{flex-wrap:wrap}
+.workflow-panel .actions>*{min-width:0;max-width:100%}
+.workflow-panel .form-grid>*{min-width:0}
+.workflow-panel button{max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.workflow-panel input,.workflow-panel select{min-height:44px}
+.reports-panel .report-totals{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+@media(max-width:760px){
+  .workflow-panel .actions>h2{flex-basis:100%;margin-bottom:4px}
+  .workflow-panel .workflow-panel{padding:16px}
+}

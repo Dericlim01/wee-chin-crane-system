@@ -1,5 +1,6 @@
 // Optional headless Chromium checks; never uses the operator's browser profile.
 import assert from 'node:assert/strict';
+import {verifyPhoneLayouts} from './verify-phone-layout.mjs';
 import {spawn} from 'node:child_process';
 import {existsSync} from 'node:fs';
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
@@ -62,8 +63,9 @@ export async function verifyBrowser({dir,origin,certificate,password}){
     await evaluate("(()=>{const el=[...document.querySelectorAll('label')].find(l=>l.textContent.includes('Site / location'))?.querySelector('input,textarea');if(!el)throw Error();const p=el.tagName==='INPUT'?HTMLInputElement.prototype:HTMLTextAreaElement.prototype;Object.getOwnPropertyDescriptor(p,'value').set.call(el,'Text location retained');el.dispatchEvent(new Event('input',{bubbles:true}));})()");
     await click('Use my location');await wait("/denied|unavailable|failed|could not|couldn.t/i.test(document.querySelector('main')?.innerText||'')",'denied geolocation message');
     assert(await evaluate("[...document.querySelectorAll('input,textarea')].some(el=>el.value==='Text location retained')"),'GPS denial lost text-only location.');await shot('phone-location-denied');
+    const phoneLayouts=await verifyPhoneLayouts({dir,call,browserCall:send,evaluate,wait,click,nav,login,password});
     assert.equal(exceptions.length,0,'Uncaught browser errors.');assert.equal(badAssets.length,0,'Feature assets failed.');
-    const result={passed:true,desktop:{width:1440,height:1000},phone:{width:390,height:844},screenshots,uncaughtExceptions:exceptions.length,failedAssets:badAssets.length,gps:'permission denied in isolated browser; text preserved; no physical GPS claim'};
+    const result={passed:true,phoneLayouts,desktop:{width:1440,height:1000},phone:{width:390,height:844},screenshots,uncaughtExceptions:exceptions.length,failedAssets:badAssets.length,gps:'permission denied in isolated browser; text preserved; no physical GPS claim'};
     await writeFile(join(dir,'browser-result.json'),JSON.stringify(result,null,2),{mode:0o600});return result;
   }finally{
     if(socket?.readyState===WebSocket.OPEN){socket.send(JSON.stringify({id:999999,method:'Browser.close'}));socket.close();}
