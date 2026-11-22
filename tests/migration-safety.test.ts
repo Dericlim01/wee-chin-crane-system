@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 if(!process.env.TEST_DATABASE_URL||!new URL(process.env.TEST_DATABASE_URL).pathname.endsWith('_test'))throw Error('Explicit disposable test database required.');
 process.env.DATABASE_URL=process.env.TEST_DATABASE_URL;
-const {pool}=await import('../backend/src/db.js'),{migrate}=await import('../backend/src/migrate.js');
+const {pool}=await import('../backend/src/database/pool.js'),{migrate}=await import('../backend/src/database/migrate.js');
 after(async()=>{await pool.end();});
 test('an ahead-of-image migration ledger blocks startup without altering the ledger or applying SQL',async()=>{
  await migrate();

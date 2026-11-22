@@ -1,3 +1,4 @@
+import { expectedCasingRows } from './helpers/casing-upgrade.js';
 import {before,beforeEach,after,test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
@@ -7,8 +8,8 @@ import pg from 'pg';
 import request from 'supertest';
 if(!process.env.TEST_DATABASE_URL||!new URL(process.env.TEST_DATABASE_URL).pathname.endsWith('_test'))throw new Error('Use a disposable TEST_DATABASE_URL ending in _test.');
 process.env.DATABASE_URL=process.env.TEST_DATABASE_URL;process.env.SESSION_SECRET='test-only-reminder-secret-at-least-32';process.env.APP_ORIGIN='http://localhost:5173';process.env.NODE_ENV='test';
-const {pool}=await import('../backend/src/db.js'),{migrate}=await import('../backend/src/migrate.js'),{createApp}=await import('../backend/src/app.js');
-const {createReminderService,whatsappShare}=await import('../backend/src/reminders.js');
+const {pool}=await import('../backend/src/database/pool.js'),{migrate}=await import('../backend/src/database/migrate.js'),{createApp}=await import('../backend/src/app/create-app.js');
+const {createReminderService,whatsappShare}=await import('../backend/src/app/modules/reminders/index.js');
 let now=new Date('2026-10-08T04:00:00Z');const clock=()=>now,app=createApp({clock}),service=createReminderService({clock}),origin='http://localhost:5173',password='reminder-test-password';
 type Agent=ReturnType<typeof request.agent>;
 let vehicleId='',termId='',adminId='';
@@ -26,7 +27,7 @@ async function waitFor(check:()=>Promise<boolean>){const end=Date.now()+3000;whi
 before(async()=>{await migrate();});
 beforeEach(async()=>{
  now=new Date('2026-10-08T04:00:00Z');
- await pool.query('TRUNCATE work_requests,work_locations,work_sessions,job_worker_reservations,job_vehicle_reservations,job_workers,job_vehicles,jobs,worker_profiles,breakdown_notification_reads,breakdown_notifications,breakdown_notes,breakdown_reports,repair_maintenance,repair_progress,repair_cases,maintenance_parts,maintenance_records,reminder_reads,expiry_reminders,document_terms,vehicle_document_settings,vehicles,users,session,audit_log,login_attempts');await pool.query('UPDATE security_settings SET login_required=true');
+ await pool.query('TRUNCATE notifications,work_requests,work_locations,work_sessions,job_worker_reservations,job_vehicle_reservations,job_workers,job_vehicles,jobs,worker_profiles,breakdown_notification_reads,breakdown_notifications,breakdown_notes,breakdown_reports,repair_maintenance,repair_progress,repair_cases,maintenance_parts,maintenance_records,reminder_reads,expiry_reminders,document_terms,vehicle_document_settings,vehicles,users,session,audit_log,login_attempts');await pool.query('UPDATE security_settings SET login_required=true');
  const hash=await bcrypt.hash(password,4);
  for(const [name,role]of [['admin','admin'],['clerk','clerk'],['other','clerk'],['supervisor','supervisor'],['worker','worker']]){const id=randomUUID();if(name==='admin')adminId=id;await pool.query('INSERT INTO users(id,username,display_name,password_hash,role) VALUES($1,$2,$3,$4,$5)',[id,`rem_${name}`,name,hash,role]);}
  const permissions=(await pool.query('SELECT name FROM permissions')).rows.map(r=>r.name);
@@ -152,7 +153,7 @@ test('004 preserves populated Phase 3 data and customized grants when rerun',asy
   await db.query('CREATE TABLE schema_migrations(name text PRIMARY KEY,applied_at timestamptz NOT NULL DEFAULT now())');for(const file of ['001_foundation.sql','002_vehicles.sql','003_documents.sql']){await db.query(await readFile(`migrations/${file}`,'utf8'));await db.query('INSERT INTO schema_migrations(name) VALUES($1)',[file]);}
   const u=randomUUID(),v=randomUUID(),d=randomUUID();await db.query("INSERT INTO users(id,username,display_name,password_hash,role) VALUES($1,'existing','Existing','test-only','admin')",[u]);await db.query("INSERT INTO vehicles(id,asset_code,type,brand,model,operational_status) VALUES($1,'EXISTING','crane','Brand','Model','available')",[v]);await db.query("INSERT INTO document_terms(id,vehicle_id,type_code,expiry_date) VALUES($1,$2,'PMA','2026-10-15')",[d,v]);await db.query("INSERT INTO session(sid,sess,expire) VALUES('existing','{\"userId\":\"preserve\"}',now()+interval '1 hour')");await db.query('UPDATE security_settings SET login_required=false');await db.query("DELETE FROM role_permissions WHERE role='guest' AND permission='documents.edit'");
   const tables=['users','vehicles','session','security_settings','vehicle_document_settings'],snapshots=await Promise.all(tables.map(t=>db.query(`SELECT * FROM ${t} ORDER BY 1`)));const terms=(await db.query('SELECT * FROM document_terms')).rows;
-  await migrate(db);for(let i=0;i<tables.length;i++)assert.deepEqual((await db.query(`SELECT * FROM ${tables[i]} ORDER BY 1`)).rows,snapshots[i].rows);
+  await migrate(db);for(let i=0;i<tables.length;i++)assert.deepEqual((await db.query(`SELECT * FROM ${tables[i]} ORDER BY 1`)).rows,snapshots[i].rows.map(row=>expectedCasingRows(tables[i],[tables[i]==='vehicles'?{...row,working_height_metres:null,variant:null}:row])[0]));
   assert.deepEqual((await db.query('SELECT * FROM document_terms')).rows.map(({expiry_revision,...rest})=>rest),terms);assert.equal((await db.query('SELECT expiry_revision FROM document_terms')).rows[0].expiry_revision,1);assert.equal((await db.query("SELECT count(*) FROM role_permissions WHERE permission LIKE 'reminders.%'")).rows[0].count,'6');
   await db.query("DELETE FROM role_permissions WHERE role='clerk' AND permission='reminders.acknowledge'");await migrate(db);assert.equal((await db.query("SELECT count(*) FROM role_permissions WHERE role='clerk' AND permission='reminders.acknowledge'")).rows[0].count,'0');assert.equal((await db.query("SELECT count(*) FROM role_permissions WHERE role='guest' AND permission='documents.edit'")).rows[0].count,'0');
  }finally{await db.end();await pool.query(`DROP DATABASE "${name}"`);}
