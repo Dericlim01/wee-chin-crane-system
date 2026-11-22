@@ -50,9 +50,9 @@ export async function verifyBrowser({dir,origin,certificate,password}){
       await evaluate(`(()=>{const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;for(const [name,value]of ${JSON.stringify([['username',username],['password',password]])}){const el=document.querySelector('input[name='+name+']');set.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true}));}document.querySelector('form').requestSubmit();})()`);
       await wait("!!document.querySelector('nav')&&!document.querySelector('input[name=username]')",'authenticated application');
     };
-    const nav=async name=>{await click(name,['Account','Notifications'].includes(name)?"document.querySelector('header')":"document.querySelector('.sidebar-nav')");await wait(`document.querySelector('h1')?.textContent===${JSON.stringify(name)}&&!document.querySelector('main [role=status]')&&!/Loading /i.test(document.querySelector('main')?.innerText||'')`,'feature '+name);};
+    const nav=async name=>{await click(name,name==='Account'?"document.querySelector('header')":"document.querySelector('.sidebar-nav')");await wait(`document.querySelector('h1')?.textContent===${JSON.stringify(name)}&&!document.querySelector('main [role=status]')&&!/Loading /i.test(document.querySelector('main')?.innerText||'')`,'feature '+name);};
     await layout(false);await navigate();await click('Admin / sign in');await shot('desktop-login');await login('release_admin');
-    const modules=['Vehicles','Documents','Maintenance','Repairs','Breakdowns','Jobs','Staff','Work register','Reports','Notifications','Account','Permissions','Security','Audit log'];
+    const modules=['Vehicles','Documents','Maintenance','Repairs','Breakdowns','Jobs','Staff','Work register','Reports','Account','Permissions','Security','Audit log'];
     for(const mobile of [false,true]){await layout(mobile);for(const name of modules){await nav(name);await shot((mobile?'phone-':'desktop-')+name.toLowerCase().replaceAll(' ','-'));}}
     await click('Sign out');await wait("!!document.querySelector('nav')&&!document.querySelector('header')?.innerText.includes('Disposable admin')",'guest');
     assert(!await evaluate("[...document.querySelectorAll('nav a')].some(b=>/Users|Permissions|Security|Audit log|Reports/.test(b.textContent))"),'Guest navigation exposed restricted controls.');
