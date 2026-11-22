@@ -4,7 +4,7 @@ See [Code structure and testing](docs/code-structure.md) for the backend and fro
 
 See [Monthly jobs](docs/monthly-jobs.md) for continuous hire periods, extensions, crane/worker replacement history, and the actual-work register now available inside Jobs. This feature requires migration 016; existing jobs remain daily by default.
 
-The single development workspace is D:/GitHub/company-system/wee-chin-crane-system on main. Its source baseline is commit 9abc7e243bfee2ee1aec2f3359e60dd58c3503cf, "fix: improve mobile layout responsiveness". Documentation was consolidated on 14 November 2026. The current working tree also includes the job-page improvements and the backend/frontend module refactor described in the structure guide; migrations now include 012_vehicle_types.sql, 013_vehicle_measurements.sql, 014_vehicle_subtypes.sql, 015_job_other_assignments.sql and 016_monthly_jobs.sql after 001–011.
+The single development workspace is D:/GitHub/company-system/wee-chin-crane-system on main. Its source baseline is commit 9abc7e243bfee2ee1aec2f3359e60dd58c3503cf, "fix: improve mobile layout responsiveness". Documentation was consolidated on 14 November 2026. The current working tree also includes the job-page improvements and the backend/frontend module refactor described in the structure guide; migrations now include 012_vehicle_types.sql, 013_vehicle_measurements.sql, 014_vehicle_subtypes.sql, 015_job_other_assignments.sql and 016_monthly_jobs.sql, 017_breakdown_location.sql, 018_field_casing.sql, 019_clearer_permission_names.sql (intentionally empty) and 020_notifications.sql after 001–011.
 
 The later functional/experimental changes have been removed from active source and preserved in a verified protected rollback archive outside Git. The existing private .env remains unchanged and ignored; it was not the verification database configuration. The module refactor preserves that configuration and does not alter the configured database schema. This is not a production-ready release.
 
@@ -15,13 +15,13 @@ The later functional/experimental changes have been removed from active source a
 | Accounts and access | Admin-created accounts, configurable role permissions, login-required/guest policy, server-side sessions, CSRF checks and audit events. No public registration or default login. |
 | Fleet | Crane/vehicle register, details, corrections, operational status, archive/restore and scoped history. Operational status does not establish document compliance. |
 | Documents | Applicability, expiry dates, renewals and retained document history. No uploads. |
-| Notifications | Persistent 14-day, 7-day, expiry-day and overdue reminders, per-account reads, breakdown notifications and manually prepared WhatsApp sharing. No background phone push or automatic WhatsApp delivery. |
+| Notifications | Top bar bell dropdown per signed-in account: crane documents at 14 days and once a day within 7 days, new jobs (office), job assignments (assigned workers), and crane breakdowns (office), with unread state and mark-all-read. Requires migration 020. No background phone push or automatic WhatsApp delivery. |
 | Maintenance | Completed service/repair/inspection records, exact parts/brand/part number/quantity/unit, readings, corrections, void reasons and history. |
 | Repairs and breakdowns | Office repair cases/progress, maintenance links, explicit vehicle-status decisions, worker breakdown reports and office triage. Closing a case does not automatically make a vehicle available. |
 | Planning | Worker directory, daily/monthly jobs, monthly extensions and dated crane/worker replacement history, eligibility checks and overlapping reservation protection. |
 | Actual work | Own and office-recorded job work sessions, start/finish, explicit location updates, corrections and voids. Actual work does not rewrite planned reservations. |
 | Reports | Daily office, worker and own-work reports, Malaysian day boundaries, clipped completed durations and permission-controlled CSV export. Worker-hours are not vehicle operating hours. |
-| Responsive UI | Assignment/work/report action wrapping and long-heading fixes, with retained wide-table scrolling. |
+| Responsive UI | One page frame and header size on every page; standard register layout (header, summary cards, filters, result cards, pagination); one 44px field style with auto-growing text areas; one dd/mm/yyyy date and date-time picker; live Malaysia clock in the top bar; phone sidebar opens as a drawer over the page. |
 
 The [office Overview](docs/office-overview.md) shows tomorrow's jobs, a monthly job calendar and vehicle document expiries for clerks, supervisors and administrators with the relevant permissions. Other accounts retain the welcome/workspace screen.
 
