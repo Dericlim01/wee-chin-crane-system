@@ -1,0 +1,612 @@
+.permission-categories {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.permission-category {
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #d8e1dd;
+  border-radius: 8px;
+}
+.permission-category legend {
+  padding: 0 8px;
+  color: #204f3d;
+  font-size: var(--fs-base);
+  font-weight: 700;
+}
+.permission-category .permission-grid {
+  margin: 0;
+  gap: 14px 20px;
+}
+.permission-category .check {
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+}
+.permission-category .check input {
+  padding: 0;
+  margin: 3px 0 0;
+}
+.permission-category .check > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.permissions-page {
+  container: permissions / inline-size;
+  min-width: 0;
+  color: #11392e;
+}
+.permissions-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  min-height: var(--page-header-min-height);
+  margin: 0 0 var(--page-header-gap);
+}
+.permissions-hero-icon,
+.permissions-role-icon,
+.permission-category-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #075124;
+  background: linear-gradient(135deg, #e7f5e4, #e8f7e7);
+  border-radius: 13px;
+}
+.permissions-hero-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 17px;
+  background: #e1f4df;
+}
+.permissions-hero-icon svg {
+  width: 40px;
+  height: 40px;
+}
+.permissions-hero > div {
+  min-width: 0;
+}
+.permissions-hero .eyebrow {
+  display: block;
+  letter-spacing: 0.055em;
+  color: #42566b;
+  font-size: var(--page-eyebrow-size);
+  margin-bottom: 6px;
+}
+.permissions-hero h1 {
+  letter-spacing: -1.4px;
+  color: #07382c;
+  font-size: var(--page-title-size);
+  margin: 0 0 4px;
+}
+.permissions-hero p {
+  color: #41536b;
+  font-size: var(--page-description-size);
+  margin: 0;
+}
+.permissions-hero-art {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  width: 54%;
+  height: 148px;
+  z-index: -1;
+  opacity: 0.75;
+  pointer-events: none;
+}
+.permissions-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 19px;
+  margin: 0 0 18px;
+  border: 1px solid #f2dfa1;
+  border-radius: 13px;
+  background: linear-gradient(105deg, #fffbee, #fff8dc);
+  color: #142c27;
+}
+.permissions-notice > svg {
+  color: #c39a05;
+  flex: 0 0 25px;
+  margin-top: 1px;
+}
+.permissions-notice p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.permissions-role-card,
+.permissions-settings {
+  border: 1px solid #e9efec;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 14px #153c3310;
+}
+.permissions-role-card {
+  display: grid;
+  grid-template-columns: minmax(280px, 36%) minmax(0, 1fr);
+  gap: 26px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+.permissions-role-selector {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+.permissions-role-icon {
+  width: 58px;
+  height: 60px;
+}
+.permissions-role-icon svg {
+  width: 38px;
+  height: 38px;
+}
+.permissions-role-selector label {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  gap: 4px;
+}
+.permissions-role-selector select {
+  font-weight: 600;
+}
+.permissions-role-summary {
+  border-left: 1px solid #cad9d9;
+  padding-left: 28px;
+  min-width: 0;
+}
+.permissions-summary-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+.permissions-summary-label > span {
+  display: flex;
+  color: #798596;
+}
+.permissions-summary-label svg {
+  width: 18px;
+  height: 18px;
+}
+.permissions-role-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.permissions-role-summary p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4b5a70;
+  margin: 0;
+}
+.permissions-role-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 18px;
+  background: #ddf2de;
+  padding: 4px 12px;
+  color: #075222;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.permissions-role-badge svg {
+  width: 19px;
+  height: 19px;
+}
+.permissions-role-badge.role-admin {
+  background: linear-gradient(180deg, #dcf8d9, #bcf0c0);
+}
+.permissions-role-badge.role-supervisor {
+  background: #e4f1e8;
+}
+.permissions-role-badge.role-clerk {
+  background: #e9f1f6;
+  color: #35637b;
+}
+.permissions-role-badge.role-worker {
+  background: #f5f1dd;
+  color: #7b702e;
+}
+.permissions-role-badge.role-guest {
+  background: #eef0f3;
+  color: #697785;
+}
+.permissions-settings {
+  padding: 18px 20px 24px;
+}
+.permissions-settings-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.permissions-settings-heading h2 {
+  font-size: 22px;
+  letter-spacing: -0.7px;
+  margin: 0;
+  line-height: 1.3;
+}
+.permissions-settings-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.permissions-settings-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 8px 17px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #183a30;
+  border-color: #dbe4e8;
+  background: #fff;
+  white-space: nowrap;
+}
+.permissions-settings-actions button > svg {
+  width: 20px;
+  height: 20px;
+}
+.permissions-settings-actions .permissions-save {
+  min-width: 152px;
+}
+.app-layout .permissions-save:disabled {
+  background: #92ab98;
+  border-color: #92ab98;
+  color: white;
+  opacity: 1;
+  box-shadow: none;
+}
+.permissions-settings-actions button:disabled {
+  opacity: 0.55;
+}
+.permissions-unsaved {
+  font-size: 12px;
+  color: #9b742c;
+  white-space: nowrap;
+}
+.permissions-page .permission-categories {
+  gap: 12px;
+  margin: 0;
+}
+.permissions-page .permission-category {
+  display: grid;
+  grid-template-columns: minmax(215px, 28%) minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px;
+  border-color: #dce5e9;
+  border-radius: 13px;
+  background: linear-gradient(115deg, #fff, #fdfefe);
+}
+.permission-category-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 23px;
+  min-width: 0;
+}
+.permission-category-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+}
+.permission-category-icon svg {
+  width: 29px;
+  height: 29px;
+}
+.permission-category-heading h3 {
+  font-size: 17px;
+  margin: 0 0 2px;
+  font-weight: 700;
+  letter-spacing: -0.35px;
+}
+.permission-category-heading p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #536078;
+  margin: 0;
+}
+.permission-category-body {
+  border-left: 1px solid #d6dfe3;
+  padding-left: 38px;
+  position: relative;
+  min-width: 0;
+}
+.permissions-page .permission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+  margin: 0;
+}
+.permission-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0;
+  min-width: 0;
+  cursor: pointer;
+  font-weight: 400;
+}
+.permission-option > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.permission-option strong {
+  color: #183f34;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.permission-option small {
+  font-size: 13px;
+  color: #536078;
+  font-weight: 400;
+  line-height: 1.45;
+  margin-top: 1px;
+}
+.permissions-page .permission-option input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  border: 1px solid #a6bdad;
+  border-radius: 3px;
+  padding: 0;
+  margin: 3px 0 0;
+  background: #fff;
+  cursor: pointer;
+}
+.permission-option input[type='checkbox']:checked {
+  background: #07512a;
+  border-color: #07512a;
+  box-shadow: 0 1px 3px #0a50272b;
+}
+.permission-option input[type='checkbox']:checked::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 5px;
+  border: solid white;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.permissions-page .permission-option input:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.permission-app .permission-option input:checked:disabled {
+  background: #bfc7cc;
+  border-color: #bfc7cc;
+  box-shadow: none;
+}
+.permission-option input:not(:checked):disabled {
+  border-color: #d9dfe2;
+  background: #f5f6f7;
+}
+.permissions-fixed {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #eef1f4;
+  color: #536175;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.permissions-fixed svg {
+  width: 15px;
+  height: 15px;
+}
+.permission-app .permission-grid {
+  padding-right: 126px;
+  grid-template-columns: 1fr;
+}
+.permission-administration .permission-category-body {
+  padding-top: 36px;
+}
+.permissions-save-hint {
+  margin: 18px 0 0;
+  font-size: 12px;
+  color: #778b83;
+}
+@container permissions (max-width: 1080px) {
+  .permissions-role-card {
+    grid-template-columns: minmax(250px, 35%) minmax(0, 1fr);
+  }
+  .permissions-role-summary > div {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+  .permissions-page .permission-category {
+    grid-template-columns: minmax(190px, 27%) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .permission-category-heading {
+    gap: 14px;
+  }
+  .permission-category-body {
+    padding-left: 23px;
+  }
+  .permissions-page .permission-grid {
+    gap: 18px 24px;
+  }
+  .permissions-settings-actions {
+    gap: 12px;
+  }
+}
+@container permissions (max-width: 760px) {
+  .permissions-hero {
+    gap: 16px;
+  }
+  .permissions-hero-art {
+    opacity: 0.35;
+    width: 58%;
+  }
+  .permissions-hero-icon {
+    width: 58px;
+    height: 60px;
+  }
+  .permissions-role-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .permissions-role-summary {
+    border-left: 0;
+    border-top: 1px solid #e3ebe5;
+    padding: 16px 0 0;
+  }
+  .permissions-role-summary > div {
+    flex-wrap: nowrap;
+  }
+  .permissions-settings-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .permissions-settings-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .permissions-unsaved {
+    margin-right: auto;
+  }
+  .permissions-page .permission-category {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .permission-category-body {
+    border-left: 0;
+    border-top: 1px solid #e6ece8;
+    padding: 16px 0 0;
+  }
+  .permission-category-heading {
+    align-items: center;
+  }
+  .permissions-fixed {
+    top: 16px;
+  }
+  .permission-administration .permission-category-body {
+    padding-top: 48px;
+  }
+  .permission-app .permission-grid {
+    padding-right: 130px;
+  }
+}
+@container permissions (max-width: 440px) {
+  .permissions-hero {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .permissions-hero-icon {
+    width: 48px;
+    height: 50px;
+    border-radius: 12px;
+    margin-top: 23px;
+  }
+  .permissions-hero-icon svg {
+    width: 29px;
+    height: 29px;
+  }
+  .permissions-hero h1 {
+    letter-spacing: -0.7px;
+  }
+  .permissions-hero-art {
+    display: none;
+  }
+  .permissions-notice {
+    padding: 13px;
+    gap: 10px;
+  }
+  .permissions-notice > svg {
+    flex-basis: 20px;
+    width: 20px;
+    height: 20px;
+  }
+  .permissions-notice p {
+    font-size: 12px;
+  }
+  .permissions-role-card {
+    padding: 16px;
+  }
+  .permissions-role-selector {
+    gap: 14px;
+  }
+  .permissions-role-icon {
+    width: 46px;
+    height: 48px;
+  }
+  .permissions-role-icon svg {
+    width: 29px;
+    height: 29px;
+  }
+  .permissions-role-summary > div {
+    flex-wrap: wrap;
+  }
+  .permissions-settings {
+    padding: 18px 13px;
+  }
+  .permissions-settings-heading h2 {
+    font-size: 21px;
+  }
+  .permissions-settings-actions {
+    gap: 8px;
+  }
+  .permissions-settings-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 9px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .permissions-settings-actions .permissions-save {
+    min-width: 0;
+  }
+  .permissions-unsaved {
+    flex-basis: 100%;
+  }
+  .permissions-page .permission-category {
+    padding: 13px;
+  }
+  .permissions-page .permission-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .permission-app .permission-grid {
+    padding-right: 0;
+  }
+  .permission-app .permission-category-body {
+    padding-top: 48px;
+  }
+  .permission-option strong {
+    font-size: 13px;
+  }
+  .permission-option small {
+    font-size: 12px;
+  }
+}

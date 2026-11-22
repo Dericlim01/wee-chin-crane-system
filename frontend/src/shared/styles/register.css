@@ -1,0 +1,506 @@
+/*
+ * The standard register page: illustrated header, summary cards, then one panel with a toolbar,
+ * filters, result cards and pagination. Jobs set the pattern; Maintenance, Breakdowns & Repairs
+ * and Staff use these shared classes.
+ */
+.register-page {
+  container: register-page / inline-size;
+  min-width: 0;
+  color: #11392e;
+}
+
+/* ---- Page header ---- */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: var(--page-header-min-height);
+  margin: 0 0 var(--page-header-gap);
+}
+.page-hero-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 70px;
+  width: 70px;
+  height: 70px;
+  border-radius: 17px;
+  background: #e1f4df;
+  color: #075124;
+}
+.page-hero-icon svg {
+  width: 38px;
+  height: 38px;
+}
+.page-hero > div {
+  min-width: 0;
+}
+.page-hero .eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #42566b;
+  font-size: var(--page-eyebrow-size);
+  letter-spacing: 0.055em;
+}
+.page-hero h1 {
+  margin: 0 0 4px;
+  color: #07382c;
+  font-size: var(--page-title-size);
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+.page-hero p {
+  margin: 0;
+  color: #41536b;
+  font-size: var(--page-description-size);
+}
+.page-hero-art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 54%;
+  height: 142px;
+  opacity: 0.68;
+  pointer-events: none;
+}
+
+/* ---- Summary cards ---- */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 0 0 18px;
+}
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 100px;
+  padding: 16px 18px;
+  border: 1px solid #e6eceb;
+  border-radius: 17px;
+  background: linear-gradient(130deg, #fff, #fbfdfc);
+  box-shadow: 0 4px 12px #153c330c;
+  color: #0b2f27;
+  font-weight: 400;
+  text-align: left;
+}
+button.summary-card {
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
+}
+button.summary-card:hover {
+  transform: translateY(-2px);
+  border-color: #b9d2c2;
+  box-shadow: 0 8px 18px #153c3316;
+}
+.summary-card[aria-pressed='true']:not(.summary-card-primary) {
+  border-color: #79b188;
+  box-shadow: 0 0 0 2px #d9f0dd;
+}
+.summary-card-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  background: #e9f8df;
+  color: #0b542d;
+}
+.summary-card-icon.tone-amber {
+  background: #fbf5d8;
+  color: #685518;
+}
+.summary-card-icon.tone-red {
+  background: #fce9e5;
+  color: #9a3e30;
+}
+.summary-card-icon.tone-blue {
+  background: #e4eefb;
+  color: #2c4f86;
+}
+.summary-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.summary-card-copy small {
+  color: #283f39;
+  font-size: 14px;
+  font-weight: 650;
+}
+.summary-card-copy strong {
+  margin-top: 3px;
+  color: #102d25;
+  font-size: 31px;
+  line-height: 1.05;
+}
+.summary-card > svg {
+  flex: 0 0 20px;
+}
+.summary-card.summary-card-primary {
+  border-color: #07512a;
+  background: linear-gradient(125deg, #064c31, #08713a);
+  color: #fff;
+}
+.summary-card-primary .summary-card-icon {
+  background: #278b41;
+  color: #e5ffd1;
+}
+.summary-card-primary .summary-card-copy small,
+.summary-card-primary .summary-card-copy strong {
+  color: #fff;
+}
+
+/* ---- Register panel ---- */
+.register-page .register-panel,
+.register-panel {
+  padding: 24px;
+  border: 1px solid #e3ebe7;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 14px #153c3310;
+}
+.register-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+.register-toolbar h2 {
+  margin: 0 0 5px;
+  color: #0b3d30;
+  font-size: 25px;
+  letter-spacing: -0.65px;
+}
+.register-toolbar p {
+  margin: 0;
+  color: #53665e;
+  line-height: 1.55;
+}
+.register-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.register-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--field-height);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.register-actions button.primary {
+  border-color: #07512a;
+  background: #07512a;
+  color: #fff;
+}
+.register-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 18px;
+  align-items: end;
+  padding: 14px 0 18px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid #edf1ef;
+}
+.register-filters > label,
+.register-filters > .date-field {
+  margin: 0;
+  color: #183e33;
+  font-size: 13px;
+  font-weight: 650;
+}
+.register-filters .span-2 {
+  grid-column: span 2;
+}
+.register-filters small {
+  color: #61736b;
+  font-weight: 400;
+}
+
+/* A field with an icon inside its left edge. */
+.register-control {
+  position: relative;
+  display: block;
+  margin-top: 7px;
+}
+.register-control > svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: #153f33;
+  pointer-events: none;
+}
+.register-control > input,
+.register-control > select {
+  padding-left: 44px;
+}
+
+/* ---- Result cards ---- */
+.register-results {
+  display: grid;
+  gap: 12px;
+}
+.register-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid #dce5e9;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 7px #153c3308;
+}
+.register-card-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #e9f8df, #e3f3df);
+  color: #07512a;
+}
+.register-card-icon.tone-red {
+  background: #fce9e5;
+  color: #9a3e30;
+}
+.register-card-icon.tone-amber {
+  background: #fbf5d8;
+  color: #685518;
+}
+.register-card-main {
+  min-width: 0;
+  padding-left: 18px;
+  border-left: 1px solid #e2eae5;
+}
+.register-card-main h3 {
+  margin: 0 0 6px;
+  color: #123f33;
+  font-size: 19px;
+  letter-spacing: -0.3px;
+  overflow-wrap: anywhere;
+}
+.register-card-ref {
+  display: block;
+  margin-bottom: 6px;
+  color: #6b7f77;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+.register-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0;
+  color: #203b35;
+  font-size: 14px;
+}
+.register-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.register-meta svg {
+  flex: 0 0 17px;
+  color: #3d5a4f;
+}
+.register-card-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.register-card-side > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 13px;
+  border-radius: 18px;
+  background: #e5f6d9;
+  color: #0a542d;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.status-badge.tone-amber {
+  background: #fbf5d8;
+  color: #685518;
+}
+.status-badge.tone-red {
+  background: #fce9e5;
+  color: #9a3e30;
+}
+.status-badge.tone-blue {
+  background: #e4eefb;
+  color: #2c4f86;
+}
+.status-badge.tone-grey {
+  background: #eef1ef;
+  color: #56645d;
+}
+.register-empty {
+  padding: 24px;
+  border: 1px dashed #cbdad1;
+  border-radius: 13px;
+  color: #61736b;
+  text-align: center;
+}
+
+/* ---- Pagination ---- */
+.register-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+.register-pagination > p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #2b403a;
+  font-size: 13px;
+  font-weight: 600;
+}
+.register-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.register-pagination-controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.register-pagination-controls select {
+  width: 84px;
+}
+.register-pagination-controls button {
+  min-height: var(--field-height);
+  padding: 7px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+@container register-page (max-width: 900px) {
+  .register-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container register-page (max-width: 760px) {
+  .page-hero-art {
+    width: 58%;
+    opacity: 0.36;
+  }
+  .summary-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .summary-card {
+    min-height: 82px;
+    padding: 11px;
+    gap: 10px;
+  }
+  .summary-card-icon {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+  }
+  .summary-card-copy strong {
+    font-size: 25px;
+  }
+  .register-page .register-panel {
+    padding: 18px;
+  }
+  .register-toolbar {
+    flex-direction: column;
+  }
+  .register-actions {
+    justify-content: flex-start;
+  }
+  .register-card {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .register-card-icon {
+    width: 50px;
+    height: 50px;
+  }
+  .register-card-main {
+    padding-left: 12px;
+  }
+  .register-card-side {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  .register-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@container register-page (max-width: 480px) {
+  .page-hero {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .page-hero-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .page-hero-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  .page-hero-art {
+    display: none;
+  }
+  .register-filters {
+    grid-template-columns: 1fr;
+  }
+  .register-filters .span-2 {
+    grid-column: auto;
+  }
+  .register-pagination-controls {
+    flex-wrap: wrap;
+  }
+}

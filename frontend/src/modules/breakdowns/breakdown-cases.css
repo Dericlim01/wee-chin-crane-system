@@ -1,0 +1,328 @@
+.breakdown-case-toolbar,
+.breakdown-case-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.breakdown-case-toolbar h2 {
+  margin: 0;
+  color: #123e33;
+}
+.breakdown-case-toolbar p {
+  margin: 4px 0;
+  color: #6a776f;
+  font-size: var(--fs-xs);
+}
+.breakdown-case-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.6fr) repeat(3, minmax(150px, 1fr)) auto;
+  gap: 18px;
+  align-items: end;
+}
+.breakdown-case-filters label {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-xs);
+}
+.breakdown-case-filters input,
+.breakdown-case-filters select {
+  width: 100%;
+}
+.breakdown-case-pagination p {
+  margin: 0;
+  font-size: var(--fs-xs);
+}
+.breakdown-case-pagination .actions {
+  flex-wrap: wrap;
+}
+.breakdown-case-pagination label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--fs-xs);
+}
+.breakdown-case-pagination select {
+  width: 84px;
+}
+.breakdown-case-table {
+  overflow-x: auto;
+}
+.breakdown-case-table table {
+  min-width: 1080px;
+  table-layout: fixed;
+}
+.breakdown-case-table th:first-child {
+  width: 13%;
+}
+.breakdown-case-table th:nth-child(2) {
+  width: 23%;
+}
+.breakdown-case-table th:nth-child(3) {
+  width: 20%;
+}
+.breakdown-case-table th:last-child {
+  width: 12%;
+}
+.breakdown-case-table td {
+  overflow-wrap: anywhere;
+}
+.breakdown-case-table td small {
+  margin-top: 6px;
+  font-size: var(--fs-2xs);
+}
+.breakdown-case-table button,
+.breakdown-case-table .pill {
+  white-space: normal;
+  max-width: 100%;
+}
+.breakdown-case-page {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.breakdown-case-page > .panel {
+  margin: 0;
+}
+.case-stage-reported,
+.case-stage-awaiting_repair {
+  background: #fff1cb;
+  border-color: #f1d99b;
+  color: #89611c;
+}
+.case-stage-under_repair {
+  background: #e3edf9;
+  border-color: #cbdcec;
+  color: #315f8f;
+}
+.case-stage-completed {
+  background: #e8f5e4;
+  border-color: #cee7c8;
+  color: #2a6434;
+}
+.case-stage-dismissed,
+.case-stage-cancelled {
+  background: #eff1ef;
+  border-color: #dfe3df;
+  color: #637268;
+}
+.reported-repair-progress article {
+  padding-block: 14px;
+  border-bottom: 1px solid #dce5df;
+}
+.reported-repair-progress .pagination {
+  flex-wrap: wrap;
+}
+@media (max-width: 1200px) {
+  .breakdown-case-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .breakdown-case-filters button {
+    justify-self: start;
+  }
+}
+@media (max-width: 760px) {
+  .breakdown-case-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .breakdown-case-results {
+    padding: 18px;
+  }
+  .breakdown-case-pagination {
+    align-items: flex-start;
+  }
+  .breakdown-case-pagination .actions {
+    gap: 8px;
+  }
+  .breakdown-case-register button {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .breakdown-case-toolbar h2 {
+    overflow-wrap: anywhere;
+  }
+}
+
+.breakdown-required-mark {
+  color: #c93024;
+  font-weight: 700;
+}
+
+.breakdown-field-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.breakdown-report-form label,
+.breakdown-report-form input,
+.breakdown-report-form select,
+.breakdown-report-form textarea {
+  min-width: 0;
+}
+
+.breakdown-report-form .actions {
+  flex-wrap: wrap;
+}
+
+.breakdown-report-form button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.breakdown-report-form {
+  container: breakdown-report / inline-size;
+}
+
+.breakdown-vehicle-field {
+  position: relative;
+  margin-bottom: 17px;
+}
+
+.breakdown-vehicle-field > label {
+  margin-bottom: 7px;
+}
+
+.breakdown-vehicle-input {
+  position: relative;
+}
+
+.breakdown-vehicle-input input {
+  padding-right: 48px;
+}
+
+.breakdown-report-form .breakdown-vehicle-toggle {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.breakdown-vehicle-dropdown {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 5px;
+  padding: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid #cfdad3;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #183e3026;
+}
+
+.breakdown-vehicle-dropdown p {
+  margin: 8px;
+  font-size: var(--fs-2xs);
+}
+
+.breakdown-vehicle-option {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.breakdown-vehicle-option small {
+  font-size: var(--fs-2xs);
+  color: #61776b;
+}
+
+.breakdown-vehicle-option.is-active,
+.breakdown-vehicle-option[aria-selected='true'] {
+  background: #e6f1e7;
+}
+
+.breakdown-report-form .breakdown-resizable-input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 52px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px solid #cfdad3;
+  border-radius: 6px;
+  background: var(--surface-input);
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.breakdown-coordinates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 17px;
+}
+
+.breakdown-coordinates > label {
+  margin-bottom: 0;
+}
+
+.breakdown-coordinates > button {
+  min-height: 52px;
+}
+
+.breakdown-location-section {
+  min-width: 0;
+  margin: 0 0 17px;
+  padding: 0;
+  border: 0;
+}
+
+.breakdown-location-section legend {
+  padding: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.breakdown-location-section .help {
+  margin: 8px 0 17px;
+}
+
+.breakdown-location-section [aria-invalid='true'] {
+  border-color: #c93024;
+}
+
+.breakdown-location-error {
+  font-size: var(--fs-2xs);
+  color: #b52b20;
+}
+
+@container breakdown-report (max-width: 650px) {
+  .breakdown-coordinates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .breakdown-coordinates > button {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
+@container breakdown-report (max-width: 400px) {
+  .breakdown-coordinates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .breakdown-coordinates > button {
+    grid-column: 1;
+  }
+}
+
+.breakdown-case-filters .date-field {
+  margin: 0;
+}

@@ -1,0 +1,51 @@
+/*
+ * One page frame for every screen: same distance from the top bar, same side padding,
+ * same full width, and the same header measurements. Page headers (the default heading and
+ * each page's illustrated hero) use these variables instead of their own numbers.
+ */
+:root {
+  --page-padding-top: 28px;
+  --page-padding-x: 32px;
+  --page-padding-bottom: 40px;
+  --page-header-min-height: 96px;
+  --page-header-gap: 24px;
+  --page-title-size: 40px;
+  --page-eyebrow-size: 13px;
+  --page-description-size: 16px;
+}
+@media (max-width: 1100px) {
+  :root {
+    --page-padding-top: 24px;
+    --page-padding-x: 24px;
+    --page-title-size: 34px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --page-padding-top: 20px;
+    --page-padding-x: 16px;
+    --page-padding-bottom: 30px;
+    --page-header-min-height: 0px;
+    --page-header-gap: 18px;
+    --page-title-size: 30px;
+    --page-eyebrow-size: 11px;
+    --page-description-size: 14px;
+  }
+}
+
+.app-layout .content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--page-padding-top) var(--page-padding-x) var(--page-padding-bottom);
+}
+
+.page-heading {
+  align-items: flex-start;
+}
+.page-heading h1 {
+  font-size: var(--page-title-size);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 0 0 4px;
+}

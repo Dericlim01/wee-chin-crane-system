@@ -1,0 +1,415 @@
+.app-layout {
+  /* Default is 1/8 of the screen (never narrower than 212px so the logo and menu button fit); drag the edge to change it. */
+  --sidebar-expanded-width: max(212px, 12.5vw);
+  --sidebar-rail-width: 72px;
+  --sidebar-offset: var(--sidebar-expanded-width);
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-layout.sidebar-collapsed {
+  --sidebar-offset: var(--sidebar-rail-width);
+}
+
+.sidebar-region {
+  width: 0;
+  flex-shrink: 0;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-expanded-width);
+  height: 100vh;
+  height: 100dvh;
+  padding: 16px 12px;
+  overflow: hidden;
+  background: #143c31;
+  color: white;
+  transition:
+    width 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.sidebar.is-collapsed {
+  width: var(--sidebar-rail-width);
+}
+
+.sidebar.is-previewing {
+  width: var(--sidebar-expanded-width);
+  box-shadow: 10px 0 30px #143c3138;
+}
+
+.sidebar-brand {
+  height: 44px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sidebar-brand-toggle {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.sidebar-brand-toggle:hover {
+  background: transparent;
+}
+
+.sidebar .brand {
+  white-space: nowrap;
+}
+
+.sidebar .brand,
+.sidebar .brand small {
+  font-size: 18px;
+}
+
+.sidebar .brand small {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.sidebar .brand-mark {
+  flex-shrink: 0;
+}
+
+.sidebar .brand small {
+  color: #b4c7be;
+}
+
+.sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.workspace-label {
+  height: 14px;
+  flex-shrink: 0;
+  margin: 20px 12px 6px;
+  font-size: 14px;
+  line-height: 14px;
+  letter-spacing: 2px;
+  color: #8da99b;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 6px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 10px 12px;
+  flex-shrink: 0;
+  color: #bdd0c6;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.sidebar-nav a {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+  border-radius: 7px;
+}
+
+.sidebar-nav a.selected {
+  background: #2b5044;
+  color: #e1efab;
+}
+
+.sidebar-nav a:hover {
+  background: #244b3e;
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+  width: 20px;
+  font-size: var(--fs-lg);
+}
+
+.sidebar-link-label {
+  min-width: 0;
+  white-space: nowrap;
+}
+.sidebar-nav a[href='/breakdowns'] .sidebar-link-label {
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.nav-icon {
+  height: 24px;
+  line-height: 1;
+}
+
+.sidebar-nav a:focus-visible,
+.sidebar-brand-toggle:focus-visible {
+  outline: 2px solid #d9ec7c;
+  outline-offset: -2px;
+}
+
+.sidebar-foot {
+  flex: 0 0 auto;
+  padding: 16px 12px 4px;
+  overflow: hidden;
+  color: #b1c6bb;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.sidebar-foot small {
+  margin: 9px 14px;
+  color: #7d9e8d;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #d4e994;
+}
+
+.sidebar.is-collapsed:not(.is-previewing) .sidebar-link-label,
+.sidebar.is-collapsed:not(.is-previewing) .brand > div {
+  display: none;
+}
+
+.sidebar.is-collapsed:not(.is-previewing) .workspace-label,
+.sidebar.is-collapsed:not(.is-previewing) .sidebar-foot {
+  visibility: hidden;
+}
+
+.main-wrap {
+  min-width: 0;
+  width: calc(100% - var(--sidebar-offset));
+  margin-left: var(--sidebar-offset);
+  transition:
+    margin-left 180ms ease,
+    width 180ms ease;
+}
+
+.sidebar-resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.sidebar-resize-handle:hover,
+.sidebar-resize-handle.is-active,
+.sidebar-resize-handle:focus-visible {
+  background: #d9ec7c66;
+  outline: none;
+}
+
+body.sidebar-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+body.sidebar-resizing .sidebar,
+body.sidebar-resizing .main-wrap {
+  transition: none;
+}
+
+/* Menu button beside the brand: it collapses or expands the sidebar (opens the drawer on phones). */
+.sidebar-brand-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidebar .brand {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sidebar-menu-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #d9e7df;
+}
+
+.sidebar-brand-toggle:hover .sidebar-menu-icon {
+  background: #2b5044;
+  color: #e1efab;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Desktop rail: show only the menu button, centred. */
+@media (min-width: 761px) {
+  .sidebar.is-collapsed:not(.is-previewing) .brand {
+    display: none;
+  }
+
+  .sidebar.is-collapsed:not(.is-previewing) .sidebar-brand-toggle {
+    justify-content: center;
+  }
+}
+
+/* Phones: a slim sticky bar; the menu button opens the sidebar as a drawer over the page. */
+@media (max-width: 760px) {
+  .app-layout {
+    display: block;
+  }
+
+  .sidebar-region {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    width: 100%;
+    height: 56px;
+  }
+
+  .app-layout .sidebar,
+  .app-layout .sidebar.is-collapsed {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 56px;
+    padding: 6px 10px 6px 12px;
+    box-shadow: 0 2px 10px #0c2a2224;
+    transition: none;
+  }
+
+  .app-layout .sidebar.is-collapsed .sidebar-nav,
+  .app-layout .sidebar.is-collapsed .sidebar-foot,
+  .app-layout .sidebar.is-collapsed .profile-menu-sidebar {
+    display: none;
+  }
+
+  .app-layout .sidebar.is-collapsed .brand > div {
+    display: block;
+  }
+
+  .app-layout .sidebar-brand-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 0 0 2px;
+  }
+
+  .app-layout .sidebar-brand-toggle:hover {
+    background: transparent;
+  }
+
+  .sidebar .brand,
+  .sidebar .brand > div {
+    font-size: 16px;
+  }
+
+  .sidebar-menu-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #244b3e;
+    color: #e1efab;
+  }
+
+  .app-layout .sidebar.is-expanded {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    width: min(300px, 84vw);
+    height: 100vh;
+    height: 100dvh;
+    padding: 6px 12px 12px;
+    box-shadow: 12px 0 36px #0b221c55;
+    animation: sidebar-drawer-in 180ms ease;
+  }
+
+  .app-layout .sidebar.is-expanded .sidebar-brand {
+    flex: 0 0 44px;
+  }
+
+  .app-layout .sidebar.is-expanded .sidebar-nav {
+    margin-top: 4px;
+    gap: 2px;
+  }
+
+  .app-layout .sidebar.is-expanded .workspace-label {
+    margin: 16px 12px 6px;
+    font-size: 12px;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: #0b221c80;
+    animation: sidebar-backdrop-in 180ms ease;
+  }
+
+  .main-wrap {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@keyframes sidebar-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes sidebar-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .main-wrap {
+    transition: none;
+    animation: none;
+  }
+}

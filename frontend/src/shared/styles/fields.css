@@ -1,0 +1,232 @@
+/*
+ * One look for every text box, dropdown, text area and date field in the app.
+ * Pages may add room for an icon (padding-left / padding-right) but must not change the
+ * height, border, corners, background or font of a field.
+ */
+:root {
+  --field-height: 44px;
+  --field-radius: 10px;
+  --field-border: #cfdad3;
+  --field-border-hover: #a9bfb2;
+  --field-background: #fff;
+  --field-text: #283f34;
+  --field-font-size: 15px;
+  --field-padding-x: 12px;
+  --field-invalid: #b64736;
+  --field-invalid-background: #fff6f3;
+  --field-disabled-background: #edf1ee;
+}
+
+/* :where() keeps this at zero specificity, so error / disabled states and page rules that only
+   add room for an icon still apply on top of it. */
+:where(
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not(
+      [type='color']
+    ):not([type='hidden']),
+  select,
+  textarea
+) {
+  width: 100%;
+  min-width: 0;
+  height: var(--field-height);
+  min-height: var(--field-height);
+  padding: 0 var(--field-padding-x);
+  border: 1px solid var(--field-border);
+  border-radius: var(--field-radius);
+  background-color: var(--field-background);
+  color: var(--field-text);
+  font: inherit;
+  font-size: var(--field-font-size);
+  line-height: 1.4;
+  box-shadow: none;
+}
+
+/* Same chevron on every dropdown, whatever the browser. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23153f33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+/* Text areas match the boxes: one line to start, growing a line at a time as the user types or
+   presses Enter (field-sizing where supported, shared/forms/autosize.ts elsewhere). */
+textarea {
+  height: auto;
+  min-height: var(--field-height);
+  max-height: 320px;
+  padding: 10px var(--field-padding-x);
+  /* 22px lines + 20px padding + 2px border = the 44px field height for one line. */
+  line-height: 22px;
+  resize: none;
+  overflow-y: auto;
+  field-sizing: content;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #81908c;
+  font-size: 14px;
+}
+
+:where(
+  input:not([type='checkbox']):not([type='radio']):hover:not(:disabled):not([readonly]),
+  select:hover:not(:disabled),
+  textarea:hover:not(:disabled):not([readonly])
+) {
+  border-color: var(--field-border-hover);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #a3c7b1;
+  outline-offset: 2px;
+  border-color: #6f9b80;
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--field-invalid);
+  background-color: var(--field-invalid-background);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled,
+input[readonly],
+textarea[readonly] {
+  background-color: var(--field-disabled-background);
+  color: #6b7a73;
+  cursor: not-allowed;
+}
+
+/* ---- Date and date-and-time fields (DateField) ---- */
+.date-field {
+  position: relative;
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  margin-bottom: 17px;
+}
+.date-field.date-field > label {
+  display: block;
+  margin: 0;
+}
+.date-field-input {
+  position: relative;
+}
+.date-field-input input {
+  padding-right: 42px;
+}
+.date-field .date-field-input > button {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 calc(var(--field-radius) - 1px) calc(var(--field-radius) - 1px) 0;
+  background: transparent;
+  color: #53665e;
+}
+.date-field .date-field-input > button:hover:not(:disabled) {
+  background: #eef4f0;
+  color: #153f33;
+}
+.date-field > .field-error {
+  display: block;
+  color: #a03324;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+/* The calendar always lines up with the field's left edge; .is-end is used only when the
+   field sits too close to the right edge of the screen. */
+.date-calendar {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 40;
+  width: 290px;
+  max-width: calc(100vw - 32px);
+  padding: 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  box-shadow: 0 10px 28px #143c3130;
+  color: #253b38;
+  font-weight: 400;
+}
+.date-calendar.is-end {
+  left: auto;
+  right: 0;
+}
+.date-calendar-heading,
+.date-calendar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.date-calendar-heading strong {
+  font-size: 15px;
+}
+.date-field .date-calendar button {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.date-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  margin: 10px 0;
+}
+.date-calendar-grid > span {
+  padding: 4px 0;
+  color: #5d6f66;
+  font-size: 12px;
+  text-align: center;
+}
+.date-field .date-calendar-grid > button {
+  padding: 4px 0;
+  border: 0;
+}
+.date-calendar-grid > button[aria-current='date'] {
+  box-shadow: inset 0 0 0 1px #204f3d;
+}
+.date-calendar-grid > button[aria-pressed='true'] {
+  background: #204f3d;
+  color: #fff;
+}
+.date-calendar-time {
+  margin: 8px 0 12px;
+  font-size: 13px;
+}
+
+/* Fields in the same row line up: each field sits at the bottom of its row, so a label that
+   wraps onto two lines grows upwards instead of pushing its box down. */
+:where(
+    .form-grid,
+    .jobs-filters,
+    .staff-filters,
+    .vehicle-filter-row,
+    .document-filter-row,
+    .audit-filter-row,
+    .breakdown-case-filters
+  )
+  > :where(label, .date-field) {
+  align-self: end;
+}

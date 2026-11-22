@@ -1,0 +1,570 @@
+/* Shared application shell. Login keeps its own layout and typography. */
+.app-layout {
+  --page-bg: #f3f7f6;
+  --surface: #fff;
+  --surface-input: #f9fbfa;
+  --fs-2xs: 12px;
+  --fs-xs: 14px;
+  --fs-sm: 16px;
+  --fs-base: 16px;
+  --fs-md: 24px;
+  --fs-lg: 26px;
+  --fs-xl: 28px;
+  --fs-2xl: 36px;
+  --fs-3xl: 42px;
+  --fs-display: 58px;
+  background: radial-gradient(ellipse at 90% 15%, #e9f1ee90, transparent 55%), var(--page-bg);
+  color: #10362f;
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.app-layout .main-wrap {
+  min-height: 100vh;
+}
+.app-layout .content {
+  font-size: var(--fs-sm);
+}
+.app-layout .muted {
+  color: #5c747c;
+}
+.app-layout .panel {
+  border-color: #e1eae6;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px #173d3105;
+}
+.app-layout button.primary {
+  background: linear-gradient(120deg, #10513a, #17643f);
+  border-color: #15553d;
+  color: #fff;
+  box-shadow: 0 2px 4px #164f3810;
+}
+.app-layout button.primary:hover:not(:disabled) {
+  background: #0c4933;
+}
+.app-layout button:focus-visible,
+.app-layout a:focus-visible {
+  outline: 2px solid #5b993e;
+  outline-offset: 3px;
+}
+.app-layout .sidebar {
+  background:
+    radial-gradient(ellipse at top right, #064b35 0, transparent 70%),
+    linear-gradient(160deg, #003b2c, #002e22);
+  padding: 16px 13px;
+}
+.app-layout .sidebar-brand {
+  height: 46px;
+}
+.app-layout .sidebar-brand-toggle {
+  padding: 0 4px 0 8px;
+}
+.app-layout .sidebar .brand {
+  gap: 8px;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+.app-layout .sidebar .brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 17px;
+  color: #063c2a;
+  background: linear-gradient(145deg, #d5f795, #91d743);
+  box-shadow: 0 1px 5px #001e261f;
+}
+.app-layout .workspace-label {
+  margin: 18px 11px 8px;
+  color: #a3c3b7;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+}
+.app-layout .sidebar-group {
+  gap: 5px;
+}
+.app-layout .sidebar-nav {
+  gap: 10px;
+  margin-top: 2px;
+}
+.app-layout .sidebar-nav a {
+  gap: 12px;
+  min-height: 41px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #f0f8f4;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+.app-layout .sidebar-nav a:hover {
+  background: #ffffff12;
+}
+.app-layout .sidebar-nav a.selected,
+.app-layout .sidebar-nav a.selected:hover {
+  background: linear-gradient(110deg, #ade65c, #98d653);
+  color: #082f20;
+  font-weight: 650;
+  box-shadow: 0 2px 7px #001f1b20;
+}
+.app-layout .nav-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+}
+.app-layout .nav-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.app-layout .sidebar-foot {
+  padding: 16px 11px 9px;
+  font-size: 12px;
+  color: #bed3ca;
+}
+.app-layout .sidebar-foot .status-dot {
+  background: #2bb45c;
+  width: 8px;
+  height: 8px;
+}
+.app-layout .profile-menu-sidebar {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-color: #ffffff14;
+}
+.app-layout .profile-menu-sidebar .profile-trigger {
+  padding: 6px 10px;
+  gap: 12px;
+}
+.app-layout .profile-menu-sidebar .avatar {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #c7f27b, #9bdb4f);
+  color: #083b29;
+  font-size: 22px;
+}
+.app-layout .profile-menu-sidebar .profile-name {
+  font-size: 14px;
+  color: #fff;
+}
+.app-layout .profile-menu-sidebar .profile-role {
+  font-size: 12px;
+  color: #bfd3c9;
+}
+.app-layout .sidebar.is-collapsed:not(.is-previewing) .sidebar-brand-toggle,
+.app-layout .profile-menu-sidebar.is-compact .profile-trigger {
+  padding-inline: 0;
+}
+.app-layout .workspace-header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  height: 56px;
+  min-height: 56px;
+  padding: 0 24px 0 30px;
+  background: #ffffffed;
+  border-bottom: 1px solid #e2eae7;
+  color: #123b33;
+  backdrop-filter: blur(12px);
+}
+.workspace-header .workspace-breadcrumbs {
+  display: flex;
+  gap: 0;
+  font-size: 14px;
+}
+.workspace-header .workspace-breadcrumbs [aria-current='page'] {
+  color: #0d3029;
+  font-weight: 600;
+}
+.workspace-header .header-divider {
+  margin: 0 12px;
+  color: #8fa39c;
+}
+.workspace-header .header-actions {
+  gap: 14px;
+  align-self: stretch;
+}
+.workspace-header .header-notifications {
+  align-self: center;
+  color: #153e35;
+  border: 0;
+  background: transparent;
+}
+.workspace-header .header-notifications:hover {
+  background: #edf5ef;
+}
+.workspace-header .header-notification-count {
+  top: 5px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  padding: 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  border: 2px solid #fff;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: #76bd44;
+}
+.workspace-header .profile-menu-header {
+  display: flex;
+  align-items: center;
+  border-left: 1px solid #edf1ef;
+  padding-left: 14px;
+}
+.workspace-header .profile-trigger {
+  gap: 10px;
+  padding: 4px 0 4px 4px;
+  min-height: 46px;
+}
+.workspace-header .profile-trigger .avatar {
+  width: 36px;
+  height: 36px;
+  background: #dcecd7;
+  color: #124531;
+  font-size: 20px;
+}
+.workspace-header .profile-name {
+  font-size: 14px;
+  color: #0d3029;
+}
+.workspace-header .profile-role {
+  font-size: 12px;
+  color: #58706d;
+}
+.workspace-header .profile-chevron {
+  margin-left: 15px;
+  opacity: 1;
+}
+.app-layout footer {
+  margin-top: 30px;
+  font-size: 12px;
+  color: #7c9389;
+}
+@media (max-width: 760px) {
+  .app-layout .workspace-header {
+    top: 56px;
+    height: 56px;
+    min-height: 56px;
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .workspace-header .workspace-breadcrumbs {
+    display: flex;
+    flex: 1 1 auto;
+    max-height: 40px;
+    overflow: hidden;
+    font-size: 12px;
+  }
+  .workspace-header .workspace-breadcrumbs > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .workspace-header .header-divider {
+    margin: 0 7px;
+  }
+  .workspace-header .header-actions {
+    width: auto;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+  .workspace-header .profile-menu-header {
+    padding-left: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-layout .sidebar-nav a {
+    transition: none;
+  }
+}
+
+/* Top bar clock: Malaysia date and time; opens a month calendar with the live time. */
+.header-clock {
+  position: relative;
+  align-self: center;
+}
+.workspace-header .header-clock-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #dce6e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #153e35;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.workspace-header .header-clock-trigger:hover,
+.workspace-header .header-clock-trigger[aria-expanded='true'] {
+  background: #edf5ef;
+}
+.header-clock-time {
+  padding-left: 8px;
+  border-left: 1px solid #dce6e1;
+  font-variant-numeric: tabular-nums;
+}
+.header-clock-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  padding: 16px;
+  border: 1px solid #dce6e1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 32px #143c3126;
+  color: #153e35;
+}
+.header-clock-now {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e6ede9;
+  text-align: center;
+}
+.header-clock-now strong {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+}
+.header-clock-now span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.header-clock-now small {
+  color: #6b7f77;
+  font-size: 12px;
+}
+.header-clock-heading button {
+  min-height: 32px;
+  padding: 2px 10px;
+}
+.header-clock-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: 10px;
+  text-align: center;
+}
+.header-clock-weekday {
+  padding: 4px 0;
+  color: #5d6f66;
+  font-size: 12px;
+}
+.header-clock-day {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.header-clock-day[aria-current='date'] {
+  background: #204f3d;
+  color: #fff;
+  font-weight: 700;
+}
+.header-clock-panel .header-clock-today {
+  width: 100%;
+  min-height: 36px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .header-clock-date {
+    display: none;
+  }
+  .header-clock-time {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .workspace-header .header-clock-trigger {
+    padding: 0 10px;
+    gap: 6px;
+  }
+}
+
+/* Notification bell dropdown. */
+.notification-menu {
+  position: relative;
+  align-self: center;
+}
+.workspace-header .notification-menu .header-notifications {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 10px;
+}
+.workspace-header .notification-menu .header-notifications[aria-expanded='true'] {
+  background: #edf5ef;
+}
+.notification-badge {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #c2412d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+.notification-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  max-height: min(560px, calc(100vh - 90px));
+  border: 1px solid #dce6e1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 32px #143c3126;
+  color: #153e35;
+}
+.notification-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e6ede9;
+}
+.notification-panel-head strong {
+  font-size: 16px;
+}
+.notification-panel-head button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: #2c6a4c;
+  font-size: 13px;
+}
+.notification-message {
+  margin: 0;
+  padding: 24px 16px;
+  color: #5d6f66;
+  font-size: 14px;
+  text-align: center;
+}
+.notification-list {
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+}
+.notification-panel .notification-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 10px;
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-weight: 400;
+  text-align: left;
+}
+.notification-panel .notification-item:hover {
+  background: #f1f6f3;
+}
+.notification-item.is-unread {
+  background: #f6fbf4;
+}
+.notification-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #e6f4df;
+  color: #155536;
+}
+.kind-document_expiry .notification-icon {
+  background: #fff4dd;
+  color: #896114;
+}
+.kind-breakdown_reported .notification-icon {
+  background: #fce9e5;
+  color: #9a3e30;
+}
+.kind-job_assigned .notification-icon {
+  background: #e4eefb;
+  color: #2c4f86;
+}
+.notification-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.notification-copy small {
+  color: #6b7f77;
+  font-size: 12px;
+}
+.notification-copy strong {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.notification-item:not(.is-unread) .notification-copy strong {
+  font-weight: 500;
+}
+.notification-copy > span {
+  color: #4d6259;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.notification-dot {
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: #2f8a4f;
+}
+@media (max-width: 760px) {
+  .notification-panel {
+    position: fixed;
+    top: 120px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 136px);
+  }
+  .header-clock-panel {
+    position: fixed;
+    top: 120px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+  }
+}

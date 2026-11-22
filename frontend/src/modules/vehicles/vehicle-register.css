@@ -1,0 +1,417 @@
+.vehicle-list-page {
+  --register-green: #12563e;
+  --register-muted: #71817b;
+  color: #123d34;
+}
+.vehicle-register-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  isolation: isolate;
+  padding: 0;
+  min-height: var(--page-header-min-height);
+  margin: 0 0 var(--page-header-gap);
+}
+.vehicle-register-hero::after {
+  content: '';
+  position: absolute;
+  inset: -24px -12px 0 30%;
+  z-index: -1;
+  border-radius: 40% 0 0 60%;
+  background: linear-gradient(110deg, transparent, #dcebe45c);
+  pointer-events: none;
+}
+.vehicle-hero-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: #e5f4e7;
+  color: #20753b;
+}
+.vehicle-hero-icon svg {
+  width: 36px;
+  height: 36px;
+}
+.vehicle-register-hero .eyebrow {
+  font-size: var(--page-eyebrow-size);
+  margin-bottom: 6px;
+}
+.vehicle-register-hero h1 {
+  color: #0e382f;
+  font-size: var(--page-title-size);
+  margin: 0 0 4px;
+}
+.vehicle-register-hero p {
+  color: #63746e;
+  font-size: var(--page-description-size);
+  margin: 0;
+}
+.vehicle-summary-section {
+  margin-bottom: 28px;
+}
+.vehicle-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.vehicle-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 116px;
+  padding: 20px;
+  border: 1px solid #e6eee9;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 20px #113e2f08;
+}
+.vehicle-stat > div {
+  min-width: 0;
+}
+.vehicle-stat p {
+  margin: 0 0 6px;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+}
+.vehicle-stat strong {
+  font-size: var(--fs-xl);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.vehicle-stat-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #e8f5e7;
+  color: #2ca442;
+}
+.vehicle-stat-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.vehicle-stat-total {
+  background: linear-gradient(150deg, #174d3c 45%, #21684b 45%, #1a5942 75%, #2c7552 75%);
+  border-color: #1a5942;
+  color: #fff;
+}
+.vehicle-stat-total .vehicle-stat-icon {
+  background: #ffffff1a;
+  color: #bfe986;
+}
+.vehicle-stat-working .vehicle-stat-icon {
+  background: #fff6df;
+  color: #d69413;
+}
+.vehicle-stat-archived .vehicle-stat-icon {
+  background: #f0f3f4;
+  color: #57717a;
+}
+.vehicle-summary-note {
+  margin: 10px 0 0;
+  color: var(--register-muted);
+  font-size: var(--fs-2xs);
+}
+.vehicle-summary-note button {
+  padding: 3px 8px;
+  margin-left: 6px;
+  font-size: inherit;
+}
+.vehicle-list-page .vehicle-toolbar {
+  align-items: center;
+  margin-bottom: 18px;
+}
+.vehicle-list-page .vehicle-toolbar h2 {
+  color: #103c31;
+  font-size: var(--fs-lg);
+}
+.vehicle-list-page .vehicle-toolbar p {
+  font-size: var(--fs-2xs);
+}
+.vehicle-list-page .vehicle-toolbar-actions {
+  gap: 12px;
+}
+.vehicle-list-page .vehicle-toolbar-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: var(--fs-2xs);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+.vehicle-list-page .vehicle-toolbar-actions button svg {
+  flex-shrink: 0;
+}
+.vehicle-list-page .vehicle-toolbar-actions .primary {
+  background: #12563e;
+  border-color: #12563e;
+}
+.vehicle-list-page .vehicle-toolbar-actions .primary:hover {
+  background: #0d4833;
+}
+.vehicle-list-page .vehicle-filters,
+.vehicle-list-page .vehicle-register {
+  background: #fff;
+  border: 1px solid #e7eeea;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px #163e3007;
+}
+.vehicle-list-page .vehicle-filters {
+  padding: 22px;
+  container-type: inline-size;
+}
+.vehicle-list-page .vehicle-filter-row {
+  gap: 14px;
+}
+.vehicle-list-page .vehicle-filter-row label {
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+}
+.vehicle-list-page .vehicle-search-input input {
+  padding-left: 40px;
+  padding-right: 12px;
+}
+.vehicle-list-page .vehicle-search-icon {
+  left: 12px;
+  right: auto;
+  color: #174e3d;
+}
+.vehicle-list-page .vehicle-clear-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  font-size: var(--fs-2xs);
+  color: #6e8078;
+  background: transparent;
+}
+.vehicle-list-page .vehicle-clear-filters svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.vehicle-list-page .vehicle-register {
+  padding: 20px;
+}
+.vehicle-list-page .vehicle-results-toolbar {
+  border: 0;
+  padding-bottom: 0;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+.vehicle-list-page .vehicle-result-count {
+  font-size: var(--fs-2xs);
+}
+.vehicle-list-page .vehicle-results-controls {
+  gap: 12px;
+}
+.vehicle-list-page .vehicle-results-controls button,
+.vehicle-list-page .vehicle-page-size {
+  font-size: var(--fs-2xs);
+}
+.vehicle-list-page .vehicle-results-controls button {
+  min-height: 40px;
+  padding: 8px 12px;
+}
+.vehicle-list-page .vehicle-table table {
+  min-width: 820px;
+  font-size: var(--fs-2xs);
+}
+.vehicle-list-page .vehicle-table-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 0;
+}
+.vehicle-list-page .vehicle-table th {
+  padding: 6px 10px;
+  background: #eaf4ed;
+  color: #184b3c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.vehicle-list-page .vehicle-table th:first-child {
+  width: 16%;
+  border-radius: 8px 0 0 0;
+}
+.vehicle-list-page .vehicle-table th:nth-child(2),
+.vehicle-list-page .vehicle-table th:nth-child(3) {
+  width: 10%;
+}
+.vehicle-list-page .vehicle-table th:nth-child(4) {
+  width: 18%;
+}
+.vehicle-list-page .vehicle-table th:nth-child(5) {
+  width: 16%;
+}
+.vehicle-list-page .vehicle-table th:nth-child(6) {
+  width: 17%;
+}
+.vehicle-list-page .vehicle-table th:last-child {
+  width: 13%;
+  border-radius: 0 8px 0 0;
+}
+.vehicle-list-page .vehicle-table td {
+  padding: 18px 10px;
+  border-bottom: 1px solid #e7eeea;
+}
+.vehicle-list-page .vehicle-table tbody tr:hover {
+  background: #fbfdfb;
+}
+.vehicle-list-page .vehicle-table td:first-child strong {
+  color: #14513a;
+  font-weight: 750;
+}
+.vehicle-list-page .vehicle-type-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.vehicle-list-page .vehicle-type-cell > svg {
+  color: #22613c;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+.vehicle-list-page .vehicle-type-cell > div {
+  min-width: 0;
+}
+.vehicle-list-page .vehicle-type-cell small {
+  font-size: var(--fs-2xs);
+  color: #7a8a82;
+  margin-top: 2px;
+}
+.vehicle-list-page .pill {
+  font-size: var(--fs-2xs);
+  padding: 4px 10px;
+}
+.vehicle-list-page .pill[class*='status-'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: normal;
+}
+.vehicle-list-page .pill[class*='status-']::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.vehicle-list-page .status-available {
+  background: #e5f5e5;
+  color: #257632;
+  border-color: #e5f5e5;
+}
+.vehicle-list-page .vehicle-table td:last-child button,
+.vehicle-list-page .vehicle-mobile-list article > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: var(--fs-2xs);
+  padding: 8px 10px;
+  max-width: 100%;
+}
+.vehicle-list-page .vehicle-table td:last-child button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+@container (max-width: 680px) {
+  .vehicle-list-page .vehicle-filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vehicle-list-page .vehicle-search-field {
+    grid-column: 1 / -1;
+  }
+  .vehicle-list-page .vehicle-clear-filters {
+    justify-self: start;
+  }
+}
+@media (max-width: 1200px) {
+  .vehicle-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .vehicle-list-page .vehicle-toolbar {
+    align-items: flex-start;
+  }
+  .vehicle-list-page .vehicle-toolbar-actions {
+    justify-content: flex-start;
+  }
+  .vehicle-list-page .vehicle-toolbar-actions .primary {
+    max-width: none;
+  }
+  .vehicle-list-page .vehicle-results-toolbar {
+    align-items: flex-start;
+  }
+  .vehicle-list-page .vehicle-register,
+  .vehicle-list-page .vehicle-filters {
+    padding: 18px;
+  }
+  .vehicle-list-page .vehicle-mobile-list h3 {
+    font-size: var(--fs-xs);
+  }
+  .vehicle-list-page .vehicle-mobile-list p {
+    font-size: var(--fs-2xs);
+  }
+}
+@media (max-width: 600px) {
+  .vehicle-register-hero {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .vehicle-hero-icon {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+  .vehicle-hero-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  .vehicle-register-hero .eyebrow {
+    overflow-wrap: anywhere;
+  }
+  .vehicle-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .vehicle-stat {
+    min-height: 98px;
+  }
+  .vehicle-list-page .vehicle-filter-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vehicle-list-page .vehicle-search-field {
+    grid-column: auto;
+  }
+  .vehicle-list-page .vehicle-results-controls {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .vehicle-list-page .vehicle-page-size {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .vehicle-list-page .vehicle-results-controls .actions {
+    flex-wrap: wrap;
+  }
+}

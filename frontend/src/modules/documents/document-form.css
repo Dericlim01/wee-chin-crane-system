@@ -1,0 +1,222 @@
+.document-form-page .document-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  min-height: var(--page-header-min-height);
+  margin: 0 0 var(--page-header-gap);
+}
+.document-form-page .document-detail-heading > div {
+  min-width: 0;
+}
+.document-page-heading-icon,
+.document-form-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  color: #195839;
+  background: #e7f2e5;
+}
+.document-page-heading-icon svg,
+.document-form-heading-icon svg {
+  width: 40px;
+  height: 40px;
+}
+.document-hero-art {
+  position: absolute;
+  z-index: -1;
+  right: -16px;
+  bottom: -8px;
+  width: min(62%, 720px);
+  height: 170px;
+  pointer-events: none;
+}
+.document-form-page .document-detail-heading h1 {
+  font-size: var(--page-title-size);
+  margin: 0 0 4px;
+}
+.document-detail-page .document-form-panel {
+  padding: 24px 26px;
+}
+.document-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.document-form-heading > div {
+  min-width: 0;
+}
+.document-form-heading h2 {
+  margin: 0 0 4px;
+  font-size: 32px;
+  line-height: 1.25;
+  letter-spacing: -0.7px;
+}
+.document-form-heading .muted {
+  margin: 0;
+  font-size: 16px;
+  color: #5d716a;
+}
+.document-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 26px 32px;
+}
+.document-form-grid > *,
+.document-form-grid label {
+  min-width: 0;
+}
+.document-form-grid label {
+  display: block;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  color: #183e34;
+}
+.document-form-control {
+  display: block;
+  position: relative;
+  margin-top: 8px;
+}
+.document-form-control > svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: #54716c;
+  pointer-events: none;
+}
+.document-form-control input:not([type='checkbox']),
+.document-form-control textarea {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--field-padding-x) 0 44px;
+  font-family: inherit;
+  font-weight: 400;
+  box-shadow: inset 0 1px 2px #193e2f06;
+}
+.document-form-control [aria-invalid='true'] {
+  border-color: #c84c3e;
+  outline-color: #c84c3e;
+  background: #fff8f5;
+}
+.document-required-mark {
+  color: #d62e21;
+  font-weight: 750;
+}
+.document-notes-control > svg {
+  top: 16px;
+  transform: none;
+}
+.document-notes-control textarea {
+  display: block;
+  resize: vertical;
+}
+.document-form-panel .field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #b72f25;
+}
+.document-form-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 22px 0 26px;
+  padding: 15px 20px;
+  border-radius: 12px;
+  background: #edf5ec;
+  color: #204c36;
+}
+.document-form-info svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #2c7f3d;
+}
+.document-form-info p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.document-detail-page .document-form-actions {
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.document-detail-page .document-form-actions button {
+  min-height: 54px;
+  padding: 12px 26px;
+}
+@media (max-width: 1100px) {
+  .document-hero-art {
+    opacity: 0.45;
+    width: 48%;
+  }
+}
+@media (max-width: 760px) {
+  .document-form-page .document-detail-heading {
+    gap: 16px;
+  }
+  .document-page-heading-icon {
+    width: 52px;
+    height: 58px;
+    border-radius: 14px;
+  }
+  .document-page-heading-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+  .document-hero-art {
+    display: none;
+  }
+  .document-detail-page .document-form-panel {
+    padding: 22px 18px;
+  }
+  .document-form-heading {
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .document-form-heading-icon {
+    width: 52px;
+    height: 58px;
+  }
+  .document-form-heading-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+  .document-form-heading h2 {
+    font-size: 28px;
+  }
+  .document-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .document-form-info {
+    padding: 14px;
+    gap: 10px;
+  }
+  .document-detail-page .document-form-actions {
+    gap: 12px;
+  }
+  .document-detail-page .document-form-actions button {
+    padding-inline: 20px;
+  }
+}
+
+.document-form-control textarea {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.document-form-grid .date-field {
+  margin: 0;
+}

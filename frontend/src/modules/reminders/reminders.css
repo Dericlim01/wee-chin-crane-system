@@ -1,0 +1,74 @@
+.reminder-list article {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line, #e3e8e4);
+}
+.reminder-list article:first-child {
+  padding-top: 0;
+}
+.reminder-list article:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.reminder-list h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.reminder-list p {
+  overflow-wrap: anywhere;
+}
+.manual-share {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f4f7f5;
+  border-radius: 8px;
+}
+.manual-share pre {
+  white-space: pre-wrap;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.whatsapp-link {
+  display: inline-block;
+  color: #174e3f;
+  font-weight: 600;
+  padding: 0.75rem;
+  border: 1px solid #cbd8cf;
+  border-radius: 6px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .reminder-list .actions {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .reminder-list button {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+.reminder-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.reminder-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+@media (max-width: 600px) {
+  .reminder-filters {
+    grid-template-columns: 1fr;
+  }
+  .reminder-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
