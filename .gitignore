@@ -18,3 +18,4 @@ dist/
 backups/
 certs/
 *.log
+AGENT.md
