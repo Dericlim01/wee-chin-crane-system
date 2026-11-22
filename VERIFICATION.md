@@ -607,3 +607,107 @@ Host build (frontend/backend/test types, Vite and compiled backend) passed. Four
 Hash-only preservation and attempt/build/guard evidence: .local/phone-layout-1c536669-0698-4b4f-86e1-4e79a99a59c4/. Initial exploratory browser attempt: .local/phase7a-b5ad22c6fc85d7ce/. Full before matrix/rehearsal: .local/phase7a-cf181cfdb4cdd124/. Interrupted newer attempt: .local/phase7a-a10ecfa52bb04d87/. Credited final after matrix/rehearsal: .local/phase7a-1b73fb476f3964d6/. Each uses only disposable fixtures; credentials/certificates/profiles are removed by its exact owned cleanup, and retained screenshots/logs/test dumps stay restricted and ignored. No evidence, fixture CSV or dump belongs in Git.
 
 These are Chromium viewport emulation and screenshot/DOM/workflow checks, not physical-phone or comprehensive accessibility certification. Actual phone browsers, OS date/select pickers, touch/zoom/font preferences, real GPS and human staff acceptance remain pending. No native Pi/ARM64/network/DNS/VPN/firewall/certificate-trust/renewal/off-device/reboot/power check is newly claimed. Preserve prior ARM64 exec-format failure and subsequent emulated evidence. Existing deployment/recovery gates remain separate. Leave this source change uncommitted for review; no staging, commit, push, branch/tag/configuration change, deployment or Pi/network work.
+
+
+## Isolated functional baseline preparation — 12 November 2026
+
+### Candidate, preservation and source scope
+
+Selected source is 9abc7e243bfee2ee1aec2f3359e60dd58c3503cf, fix: improve mobile layout responsiveness. Created a detached Git worktree at D:/GitHub/company-system/wee-chin-baseline-9abc7e2-c0ed72b6. It initially had 109 tracked files, clean status, no private .env and exactly migrations 001–011. All 109 working files matched committed blob bytes before documentation edits, including package/lockfiles and all eleven migrations.
+
+The original main directory had 43 modified tracked and 67 untracked paths, with an empty index. It was not reset, cleaned, stashed, restored or otherwise edited. Before worktree creation, a protected external source archive retained 3,403 files (96,489,432 uncompressed bytes), including original source/configuration, private .env, snapshots and fixture evidence. Every ZIP entry was reopened, length/SHA-256 compared to its inventory, and compared again to the original. Git status/index/configuration were unchanged at preservation completion.
+
+The owner explicitly approved leaving .local/pgdata untouched and excluded because a PostgreSQL PID marker was present. It is not a database backup. Identified generated node_modules/dist/npm-cache files and Git internals were excluded; every exclusion is inventoried outside Git. The external archive contains private material and must not be committed. Full archive location and custody details are provided in the handover.
+
+Git worktree registration necessarily adds worktree metadata, but does not switch or rewrite main. The isolated worktree has no branch, commit, push or merge from this task.
+
+### Current commands actually executed
+
+Host Windows, Node v24.21.0 and npm 11.19.0. The workstation uses node D:/nodejs/node_modules/npm/bin/npm-cli.js for npm commands. Child check shells removed database/PG/Compose/recovery/production overrides and Node preload/cache/coverage hooks without printing their values. No real .env was loaded.
+
+| Command | Current result and scope |
+| --- | --- |
+| node --version; node D:/nodejs/node_modules/npm/bin/npm-cli.js --version | v24.21.0 and 11.19.0. |
+| npm ci --cache .local/npm-cache --no-audit --no-fund | Passed, 200 packages installed in this worktree. No dependency update or vulnerability-audit result claimed. |
+| npm ls --all --omit=optional | Exit 0. Expected platform/optional dependency omissions were shown; no required-tree failure. |
+| npm run build | Passed tsc --noEmit over frontend/backend/tests, Vite production assets and tsc -p tsconfig.server.json backend compilation. |
+| node --import tsx --test tests/transaction.test.ts | 10/10 passed, zero failures/skips. Fake clients only; authorization/error/commit/rollback/release behavior is characterized without PostgreSQL. |
+| npm run test:recovery | 3/3 passed, zero failures/skips. Invalid targets/damaged synthetic manifests/CLI guards reject before PostgreSQL. Own temporary fixture files are cleaned. |
+| npm run test:release-tools | 4/4 passed, zero failures/skips. Disposable invocation/origin/override guards; no rehearsal/browser/resource launch. |
+| npm run test:environment-tools | 12/12 passed, zero failures/skips. Pure configuration/summary checks and guard subprocesses; no PostgreSQL connection or Docker resource provisioning. |
+| docker version --format '{{.Client.Version}}/{{.Server.Version}}' | Client/server 28.3.2/28.3.2 available. Metadata inspection only, not container/runtime validation. |
+
+Total actually run now is 10 mock unit plus 19 tooling tests, all 29 passing. This is not a new full application-suite pass.
+
+npm emitted an esbuild@0.28.2 install-script allow-list notice. No install-script approval, npm upgrade, dependency change or host configuration change was performed; the build succeeded with the existing lockfile/platform packages. No lint script exists, so lint was not run or claimed.
+
+### Not executed / still pending
+
+- No PostgreSQL connection, new database, migration, extension, bootstrap user, server, reminder evaluation, backup or restore was executed.
+- Full application/integration suites were not run. Docker is available and the inspected runner supports fresh unique disposable resources, but no database/resource provisioning was performed under this preparation.
+- No new browser/screenshots/manual workflow test, HTTPS/Nginx runtime, persistence or restore rehearsal was run.
+- Historical 165 application tests, preceding hosted CI, mobile browser matrix and restoration evidence above keep their original dates. They are not current results for this documentation-refreshed worktree.
+- Physical phones/GPS, native Pi/current full ARM64 stack, LAN/VPN/DNS/firewall, certificate trust/renewal, reboot/power/storage, off-device recovery and company staff acceptance remain pending. Preserve the earlier ARM64 exec-format failure and subsequent image/emulation evidence separately.
+- The preserved later recovery-v2 cross-process gate remains blocked. No acknowledgement, observation collector or continuation mechanism was introduced.
+
+### Documentation-only follow-up
+
+After the checks passed, refreshed README.md, ROADMAP.md, ACCEPTANCE.md, RECOVERY.md, DEPLOYMENT.md and docs/environments.md, appended this current record, and added docs/company-implementation-plan.md. Prior recovery/deployment text is preserved as non-executable historical material in docs/archive/baseline-operational-notes-9abc7e2.md. Existing dated audit, restructuring, modularity, Git-baseline and shared-core records remain unchanged.
+
+The refreshed docs distinguish this commit's actual features from later preserved implementations, correct migration/startup differences, retain security restrictions and policy questions, and provide separately gated disposable manual-test instructions. Existing VERIFICATION.md bytes preceding this appended record remain unchanged.
+
+Documentation links/whitespace, the final file inventory, source/migration/package preservation and original-worktree preservation are checked at handover. No broader suite is implied by those documentation checks. The worktree remains detached with only documentation changes, uncommitted and unstaged. No merge, commit, push or deployment.
+
+
+## Single-workspace consolidation — 14 November 2026
+
+### Scope and preservation
+
+The owner approved wee-chin-crane-system as the sole development workspace, application state 9abc7e243bfee2ee1aec2f3359e60dd58c3503cf, and removal of all original-only later functionality/experimental architecture from active source. Both worktrees shared the same repository and HEAD; no history reset, branch creation, merge, commit, staging or push was needed.
+
+A fresh external rollback archive was created before reconciliation, protected for the current operator and SYSTEM. All 3,517 entries were reopened and verified by length/SHA-256 against their source inventory: 3,403 destination files and 114 baseline files including its three useful verification JSON artifacts. Existing database storage .local/pgdata was excluded and left in place; this is source preservation, not a database backup. Generated dependencies/build/cache and Git internals were excluded. The archive is retained outside Git until owner review.
+
+Copied/replaced the approved 45 files from the baseline and moved all 66 original-only files into the protected rollback safeguard. Finance, independent/monthly attendance, dashboard/category/30-day reminder changes, newer job UX, migrations 012–015 and recovery-v2/observation modules/tests are absent from active source, with their exact bytes retained outside the workspace. All 111 accepted baseline files initially matched in the destination. Old dist was moved aside before building so deleted modules could not remain as stale compiled code.
+
+Accepted documentation and requirements were retained, with targeted corrections for the single main workspace and preserved .env. The full previously accepted baseline text is also in the rollback archive. Existing historical verification content remains unchanged before this appended record. Baseline verification artifacts are retained under .local/consolidation-20261114-4d200d95/baseline-before-consolidation.
+
+### Preserved environment and startup boundaries
+
+The owner required .env to remain unchanged and ignored. Its exact byte hash was checked before/after reconciliation and verification. A pure local parser checked PostgreSQL URL shape, required secret/origin/port settings and client-export keys without printing credentials or URLs. Static configuration passed and no VITE_* keys were present. The actual existing database/schema was not connected to or inspected.
+
+Verification child environments removed inherited database/PG/Compose/production/recovery settings and Node preload/cache/coverage hooks. The integration runner used an explicit generated env file, role/database/project/network/volume and PostgreSQL cluster attestation; it did not use .env as its connection target. The Docker build context excludes .env files.
+
+A normal host build was followed by an explicit NODE_ENV=production build so the preserved development configuration could not affect production build mode. No .env value or application behavior was changed. Legacy npm dev/start/migrate/admin:create commands still load .env; docs/environments.md now gives explicit .env.manual forms for future separately approved manual testing.
+
+### Checks actually executed
+
+Host Windows, Node v24.21.0, npm 11.19.0, Docker client/server 28.3.2. npm commands on this workstation used node D:/nodejs/node_modules/npm/bin/npm-cli.js.
+
+| Command/check | Current result |
+| --- | --- |
+| npm ci --cache .local/consolidation-20261114-4d200d95/npm-cache --no-audit --no-fund | Passed, 200 locked packages installed. No dependency upgrade or vulnerability-audit result claimed. |
+| npm ls --all --omit=optional --json | Exit 0; expected platform/optional omissions only. |
+| NODE_ENV=production npm run build (PowerShell process variable) | Passed frontend/backend/test types, Vite production frontend and backend compilation. |
+| node --import tsx --test tests/transaction.test.ts | 10/10 passed, zero failures/skips, fake clients only. |
+| npm run test:recovery | 3/3 passed, invalid-target/synthetic-file guards only. |
+| npm run test:release-tools | 4/4 passed. |
+| npm run test:environment-tools | 12/12 passed. |
+| npm run test:integration -- --disposable | Passed isolated image build, 165/165 application tests, 3 recovery + 4 release + 12 environment guards, and container build/types. Zero failures/skips. |
+| Disposable cleanup | Runner passed cleanup. Independently confirmed absence of its exact containers, network, volume and tagged test image; generated credential file absent. |
+| File/migration/docs checks | Baseline source/config/dependency bytes and migrations 001–011 checked against the accepted source; unwanted paths absent; current documentation links and whitespace reviewed. Final gate result is retained in ignored consolidation evidence. |
+
+The separately run 10 mock tests overlap the application suite; the host/container tooling runs repeat the same guards. Do not add these together as unique application-test coverage. No lint script/framework exists. npm's esbuild install-script notice was retained without changing installation policy; the final build passed.
+
+Exact disposable run evidence is .local/integration-16e080530965bdb46c9defd4da34b818/result.json. Its project was fleet-test-16e080530965bdb46c9defd4da34b818 and its generated volume fleet_integration_16e080530965bdb46c9defd4da34b818_db. Both belonged exclusively to this run; no original volume or host PostgreSQL service was selected. Result records passed=true, cleaned=true and imageCleaned=true.
+
+### Limits and worktree-removal gate
+
+No current production-layout/HTTPS/Nginx runtime, browser/phone, separate-database restoration, native Pi/ARM64, LAN/VPN/DNS/firewall, certificate trust/renewal, reboot/power/storage, off-device recovery or staff acceptance is claimed. Preserve the prior ARM64 exec-format failure and later emulated evidence as separate dated history. No manual application server or persistent test account was created.
+
+Only owned disposable integration PostgreSQL data was initialized/modified. The existing .env, existing database storage and company database were not modified or migrated. No new security architecture, dependency, application feature or schema change was introduced.
+
+The baseline worktree is retained until all required final file, settings, documentation and cleanup checks pass. Its accepted files/verification evidence are already preserved in the destination and rollback archive. The supported Git worktree removal and final one-worktree confirmation are recorded below only after success.
+
+### Worktree removal completed — 14 November 2026
+
+All pre-removal gates passed. Git worktree remove --force removed only the explicitly approved baseline directory, whose accepted dirty documentation and verification artifacts were already preserved. The directory is absent and Git lists only D:/GitHub/company-system/wee-chin-crane-system on main at 9abc7e243bfee2ee1aec2f3359e60dd58c3503cf. The force flag removed a preserved worktree; it did not reset history or push anything. The protected rollback archive is retained. Existing .env remains byte-identical and ignored; Git configuration and main index remain unchanged. Only accepted/consolidation documentation is uncommitted; application source, dependencies, deployment configuration and migrations match the selected baseline.
