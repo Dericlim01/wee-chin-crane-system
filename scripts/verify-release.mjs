@@ -150,7 +150,7 @@ try{
   v=await request(a,`/api/vehicles/${v.id}`,{...vInput,version:v.version,assetCode:'CURRENT-CRANE'},csrf,200,'PUT');
   await request(a,`/api/breakdown-notifications/${b.id}/read`,{},csrf);
   assert((await request(a,`/api/breakdowns/${b.id}/share`)).message.includes(b.reference));
-  let job=await request(a,'/api/jobs',{title:'Release lifting job',customerContact:'PRIVATE CONTACT',notes:'PRIVATE NOTES',site:'Planned yard',workerIds:[profile.id,secondProfile.id],vehicleIds:[v.id]},csrf,201);
+  let job=await request(a,'/api/jobs',{customerName:'PRIVATE CUSTOMER',title:'Release lifting job',customerContact:'PRIVATE CONTACT',notes:'PRIVATE NOTES',site:'Planned yard',workerIds:[profile.id,secondProfile.id],vehicleIds:[v.id]},csrf,201);
   const schedule={version:job.version,workerIds:[profile.id,secondProfile.id],vehicleIds:[v.id],plannedStart:time(day(-2),'20:00'),plannedEnd:time(day(-1),'15:00')};
   job=await request(a,`/api/jobs/${job.id}/schedule`,schedule,csrf);
   await request(w,'/api/reports/office?from='+date+'&to='+date,undefined,undefined,403);
@@ -273,7 +273,7 @@ try{
   assert.equal((await request(ra,`/api/reports/office?from=${date}&to=${date}`)).summary.runningSessions,1);
   await request(rw,'/api/admin/users',undefined,undefined,403);
   // After restore, exercise generated references and identity sequences through API.
-  const newJob=await request(ra,'/api/jobs',{title:'Post-restore generation',site:'Disposable'},rc,201);assert(!before.jobs.some(j=>j.reference===newJob.reference));
+  const newJob=await request(ra,'/api/jobs',{customerName:'Synthetic customer',title:'Post-restore generation',site:'Disposable'},rc,201);assert(!before.jobs.some(j=>j.reference===newJob.reference));
   const newBreakdown=await request(rw,'/api/breakdowns',{...reportInput,submissionKey:randomUUID(),problemSummary:'Post-restore test'},(await request(rw,'/api/session')).csrfToken,201);assert(!before.breakdown_reports.some(b=>b.reference===newBreakdown.reference));
   const newRepairReport=await request(ra,`/api/breakdowns/${newBreakdown.id}/create-repair`,{version:1,vehicleVersion:v.version,vehicleStatus:'under_repair'},rc);
   const newRepair=await request(ra,`/api/repairs/${newRepairReport.repairId}`);assert(!before.repair_cases.some(r=>r.reference===newRepair.reference));

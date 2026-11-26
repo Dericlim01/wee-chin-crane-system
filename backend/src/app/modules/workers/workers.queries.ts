@@ -1,0 +1,1 @@
+export const workerSelect = `id,code,display_name AS "displayName",active,account_id AS "accountId",version,created_at AS "createdAt",updated_at AS "updatedAt",created_by AS "createdBy",updated_by AS "updatedBy"`;

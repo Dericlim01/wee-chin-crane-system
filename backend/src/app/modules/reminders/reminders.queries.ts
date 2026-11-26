@@ -1,0 +1,1 @@
+export const select = `r.id,r.term_id AS "termId",r.expiry_revision AS "expiryRevision",r.kind,r.created_at AS "createdAt",v.id AS "vehicleId",v.asset_code AS "assetCode",v.registration_number AS "registrationNumber",t.code AS "typeCode",t.name AS "typeName",d.document_number AS "documentNumber",d.expiry_date::text AS "expiryDate",(d.expiry_date-$1::date) AS "daysRemaining"`;

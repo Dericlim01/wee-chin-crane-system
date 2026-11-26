@@ -18,3 +18,11 @@ test('optional browser verification rejects company origins and existing profile
  for(const other of ['https://work.example.internal','http://fleet.test:9443','https://fleet.test:443','https://fleet.test:9443/'])assert.throws(()=>browserTarget({dir,origin:other}));
  for(const other of ['.local','frontend','.',resolve(dir,'..'),resolve(dir,'child')])assert.throws(()=>browserTarget({dir:other,origin}));
 });
+
+
+test('phone layout fixture refuses company origins before creating records or changing browser state',async()=>{
+ const {verifyPhoneLayouts}=await import('../scripts/verify-phone-layout.mjs');
+ let changed=false;
+ await assert.rejects(verifyPhoneLayouts({evaluate:async()=> 'https://company.internal',call:async()=>{changed=true;},browserCall:async()=>{changed=true;}}),/isolated fixture origin/);
+ assert.equal(changed,false);
+});

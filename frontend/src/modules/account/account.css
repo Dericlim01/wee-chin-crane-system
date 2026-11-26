@@ -1,0 +1,28 @@
+.account-panel h2 {
+  overflow-wrap: anywhere;
+}
+.account-permission-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.account-permission-group {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #d8e1dd;
+  border-radius: 8px;
+}
+.account-permission-group h4 {
+  margin: 0 0 12px;
+  color: #204f3d;
+  font-size: var(--fs-base);
+}
+.account-permission-group code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .account-permission-groups {
+    grid-template-columns: 1fr;
+  }
+}

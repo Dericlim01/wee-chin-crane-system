@@ -10,12 +10,15 @@
     "migrate": "tsx --env-file=.env backend/src/migrate.ts",
     "admin:create": "tsx --env-file=.env backend/src/create-admin.ts",
     "test": "node scripts/test-application.mjs --disposable",
+    "test:dev": "node --test tests/dev-watch.test.mjs",
     "test:recovery": "node --test tests/recovery-tools.test.mjs",
     "test:release-tools": "node --test tests/release-tools.test.mjs",
     "verify:release": "node scripts/verify-release.mjs --disposable",
     "test:integration": "node scripts/test-integration.mjs",
     "test:environment-tools": "node --test tests/environment-tools.test.mjs",
-    "verify:production": "node scripts/verify-release.mjs --disposable --production-layout"
+    "verify:production": "node scripts/verify-release.mjs --disposable --production-layout",
+    "format": "prettier --write backend/src frontend/src",
+    "format:check": "prettier --check backend/src frontend/src"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
@@ -38,6 +41,7 @@
     "@types/react-dom": "^19.1.9",
     "@types/supertest": "^6.0.3",
     "@vitejs/plugin-react": "^5.0.2",
+    "prettier": "3.6.2",
     "supertest": "^7.1.4",
     "tsx": "^4.20.5",
     "typescript": "^5.9.2",

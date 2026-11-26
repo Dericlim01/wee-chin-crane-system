@@ -1,5 +1,6 @@
 // Optional headless Chromium checks; never uses the operator's browser profile.
 import assert from 'node:assert/strict';
+import {verifyPhoneLayouts} from './verify-phone-layout.mjs';
 import {spawn} from 'node:child_process';
 import {existsSync} from 'node:fs';
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
@@ -39,7 +40,7 @@ export async function verifyBrowser({dir,origin,certificate,password}){
     await send('Browser.setPermission',{origin,permission:{name:'geolocation'},setting:'denied'});
     const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});assert(!r.exceptionDetails,'Browser evaluation failed.');return r.result.value;};
     const wait=async(expression,label)=>{for(let n=0;n<100;n++){if(await evaluate(expression))return;await delay(100);}throw Error('Browser state timed out: '+label);};
-    const click=async(text,scope='document')=>{assert(await evaluate(`(()=>{const b=[...${scope}.querySelectorAll('button')].find(b=>[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()===${JSON.stringify(text)});if(!b)return false;b.click();return true;})()`),'Expected browser control: '+text);};
+    const click=async(text,scope='document')=>{assert(await evaluate(`(()=>{const text=${JSON.stringify(text)},b=[...${scope}.querySelectorAll('button,a')].find(b=>b.getAttribute('aria-label')===text||b.getAttribute('aria-label')?.startsWith(text+',')||(b.querySelector('.sidebar-link-label')?.textContent??[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')).trim()===text);if(!b)return false;b.click();return true;})()`),'Expected browser control: '+text);};
     const shot=async name=>{await delay(200);const size=await evaluate('({width:innerWidth,scroll:document.documentElement.scrollWidth})');assert(size.scroll<=size.width+2,'Page has horizontal overflow: '+name);const image=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});const file=join(dir,name+'.png');await writeFile(file,Buffer.from(image.data,'base64'),{mode:0o600});screenshots.push(name);};
     const layout=async(mobile)=>call('Emulation.setDeviceMetricsOverride',{width:mobile?390:1440,height:mobile?844:1000,deviceScaleFactor:1,mobile});
     const navigate=async()=>{await call('Page.navigate',{url:origin});await wait("!!document.querySelector('nav')||!!document.querySelector('input[name=username]')",'initial application');};
@@ -49,21 +50,23 @@ export async function verifyBrowser({dir,origin,certificate,password}){
       await evaluate(`(()=>{const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;for(const [name,value]of ${JSON.stringify([['username',username],['password',password]])}){const el=document.querySelector('input[name='+name+']');set.call(el,value);el.dispatchEvent(new Event('input',{bubbles:true}));}document.querySelector('form').requestSubmit();})()`);
       await wait("!!document.querySelector('nav')&&!document.querySelector('input[name=username]')",'authenticated application');
     };
-    const nav=async name=>{await click(name,"document.querySelector('nav')");await wait(`document.querySelector('h1')?.textContent===${JSON.stringify(name)}&&!document.querySelector('main [role=status]')&&!/Loading /i.test(document.querySelector('main')?.innerText||'')`,'feature '+name);};
+    const nav=async name=>{await click(name,name==='Account'?"document.querySelector('header')":"document.querySelector('.sidebar-nav')");await wait(`document.querySelector('h1')?.textContent===${JSON.stringify(name)}&&!document.querySelector('main [role=status]')&&!/Loading /i.test(document.querySelector('main')?.innerText||'')`,'feature '+name);};
     await layout(false);await navigate();await click('Admin / sign in');await shot('desktop-login');await login('release_admin');
-    const modules=['Vehicles','Documents','Maintenance','Repairs','Breakdowns','Jobs','Workers','Work register','Reports','Notifications','Account','Users','Permissions','Security','Audit log'];
+    const modules=['Vehicles','Documents','Maintenance','Repairs','Breakdowns','Jobs','Staff','Work register','Reports','Account','Permissions','Security','Audit log'];
     for(const mobile of [false,true]){await layout(mobile);for(const name of modules){await nav(name);await shot((mobile?'phone-':'desktop-')+name.toLowerCase().replaceAll(' ','-'));}}
     await click('Sign out');await wait("!!document.querySelector('nav')&&!document.querySelector('header')?.innerText.includes('Disposable admin')",'guest');
-    assert(!await evaluate("[...document.querySelectorAll('nav button')].some(b=>/Users|Permissions|Security|Audit log|Reports/.test(b.textContent))"),'Guest navigation exposed restricted controls.');
+    assert(!await evaluate("[...document.querySelectorAll('nav a')].some(b=>/Users|Permissions|Security|Audit log|Reports/.test(b.textContent))"),'Guest navigation exposed restricted controls.');
     await nav('Vehicles');await shot('phone-guest-vehicles');
-    await login('release_worker');assert(!await evaluate("[...document.querySelectorAll('nav button')].some(b=>/Users|Permissions|Security|Audit log/.test(b.textContent))"),'Worker navigation exposed admin controls.');
-    for(const name of ['My assignments','My work','My report']){await nav(name);await shot('phone-'+name.toLowerCase().replaceAll(' ','-'));}
+    await login('release_worker');assert(!await evaluate("[...document.querySelectorAll('nav a')].some(b=>/Users|Permissions|Security|Audit log/.test(b.textContent))"),'Worker navigation exposed admin controls.');
+    assert(!await evaluate("[...document.querySelectorAll('nav .sidebar-link-label')].some(e=>['My assignments','My work'].includes(e.textContent.trim()))"),'Removed personal pages must not appear in navigation.');
+    for(const name of ['My report']){await nav(name);await shot('phone-'+name.toLowerCase().replaceAll(' ','-'));}
     await nav('Breakdowns');await click('Report breakdown');await wait("!!document.querySelector('textarea')",'breakdown form');
     await evaluate("(()=>{const el=[...document.querySelectorAll('label')].find(l=>l.textContent.includes('Site / location'))?.querySelector('input,textarea');if(!el)throw Error();const p=el.tagName==='INPUT'?HTMLInputElement.prototype:HTMLTextAreaElement.prototype;Object.getOwnPropertyDescriptor(p,'value').set.call(el,'Text location retained');el.dispatchEvent(new Event('input',{bubbles:true}));})()");
     await click('Use my location');await wait("/denied|unavailable|failed|could not|couldn.t/i.test(document.querySelector('main')?.innerText||'')",'denied geolocation message');
     assert(await evaluate("[...document.querySelectorAll('input,textarea')].some(el=>el.value==='Text location retained')"),'GPS denial lost text-only location.');await shot('phone-location-denied');
+    const phoneLayouts=await verifyPhoneLayouts({dir,call,browserCall:send,evaluate,wait,click,nav,login,password});
     assert.equal(exceptions.length,0,'Uncaught browser errors.');assert.equal(badAssets.length,0,'Feature assets failed.');
-    const result={passed:true,desktop:{width:1440,height:1000},phone:{width:390,height:844},screenshots,uncaughtExceptions:exceptions.length,failedAssets:badAssets.length,gps:'permission denied in isolated browser; text preserved; no physical GPS claim'};
+    const result={passed:true,phoneLayouts,desktop:{width:1440,height:1000},phone:{width:390,height:844},screenshots,uncaughtExceptions:exceptions.length,failedAssets:badAssets.length,gps:'permission denied in isolated browser; text preserved; no physical GPS claim'};
     await writeFile(join(dir,'browser-result.json'),JSON.stringify(result,null,2),{mode:0o600});return result;
   }finally{
     if(socket?.readyState===WebSocket.OPEN){socket.send(JSON.stringify({id:999999,method:'Browser.close'}));socket.close();}

@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import type {Pool,PoolClient} from 'pg';
-import {HttpError} from '../backend/src/access.js';
-import {inTransaction} from '../backend/src/transaction.js';
+import {HttpError} from '../backend/src/shared/access.js';
+import {inTransaction} from '../backend/src/shared/transaction.js';
 
 type Faults={queries?:Record<string,unknown>;connect?:Error;release?:Error};
 function fixture(faults:Faults={}) {

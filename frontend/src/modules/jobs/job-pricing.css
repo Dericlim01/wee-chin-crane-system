@@ -1,0 +1,272 @@
+/* Job pricing: quotation card, totals strip and the daily charges table. */
+.job-pricing {
+  container: job-pricing / inline-size;
+  margin-top: 14px;
+  padding: 22px;
+  border: 1px solid #e0e9e5;
+  border-radius: 14px;
+  background: #fff;
+}
+.job-pricing-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.job-pricing-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.job-pricing-head h2 {
+  margin: 0 0 4px;
+  color: #0b3d30;
+  font-size: 22px;
+}
+.job-pricing-head p {
+  margin: 0;
+  color: #53665e;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.job-pricing-head > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 13px;
+}
+.job-pricing-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: #e9f8df;
+  color: #0b542d;
+}
+.job-quotation {
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  border: 1px solid #dfe9e3;
+  border-radius: 12px;
+  background: #fbfdfb;
+}
+.job-quotation-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.job-quotation-title h3,
+.job-pricing-days-head h3 {
+  margin: 0;
+  color: #123f33;
+  font-size: 17px;
+}
+.job-quotation-title button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  font-size: 13px;
+}
+.job-quotation-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+.job-quotation-facts dt {
+  color: #5d6f66;
+  font-size: 12px;
+  font-weight: 600;
+}
+.job-quotation-facts dd {
+  margin: 3px 0 0;
+  color: #10302a;
+  font-size: 18px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.job-quotation-form,
+.job-pricing-editor {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 16px;
+  align-items: end;
+}
+.job-pricing-editor {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 14px 4px 2px;
+}
+.job-pricing-wide {
+  grid-column: 1 / -1;
+}
+.job-pricing-wide-2 {
+  grid-column: span 2;
+}
+.job-pricing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.job-quotation-form > label,
+.job-pricing-editor > label {
+  margin: 0 0 12px;
+  color: #183e33;
+  font-size: 13px;
+  font-weight: 650;
+}
+.job-pricing-table td {
+  white-space: normal;
+}
+.job-pricing-editor .help {
+  margin: 0 0 12px;
+}
+.job-pricing-totals {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.job-pricing-totals > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid #e3ebe7;
+  border-radius: 12px;
+  background: #fff;
+}
+.job-pricing-totals small {
+  color: #5d6f66;
+  font-size: 12px;
+  font-weight: 600;
+}
+.job-pricing-totals strong {
+  color: #10302a;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.job-pricing-totals .job-pricing-grand {
+  border-color: #07512a;
+  background: linear-gradient(125deg, #064c31, #08713a);
+}
+.job-pricing-grand small,
+.job-pricing-grand strong {
+  color: #fff;
+}
+.is-deduction {
+  color: #a03324;
+}
+.job-pricing-days-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.job-pricing-days-head label {
+  display: grid;
+  gap: 6px;
+  width: 220px;
+  margin: 0;
+  font-size: 13px;
+}
+.job-pricing-table {
+  overflow-x: auto;
+  border: 1px solid #e3ebe7;
+  border-radius: 12px;
+}
+.job-pricing-table table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.job-pricing-table th {
+  padding: 10px 12px;
+  background: #f2f7f3;
+  color: #34544a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: left;
+  text-transform: uppercase;
+}
+.job-pricing-table td {
+  padding: 10px 12px;
+  border-top: 1px solid #edf2ef;
+  color: #1d3a33;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.job-pricing-table td small {
+  display: block;
+  margin-top: 2px;
+  color: #6b7f77;
+  font-size: 12px;
+}
+.job-pricing-table tr.is-changed td {
+  background: #fffbec;
+}
+.job-pricing-flag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #fbf0c9;
+  color: #6d5714;
+  font-size: 11px;
+  font-weight: 700;
+}
+.job-pricing-notes {
+  max-width: 220px;
+  overflow-wrap: anywhere;
+}
+.job-pricing-table td > button {
+  min-height: 34px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+.job-pricing-editor-row td {
+  background: #f7fbf8;
+}
+@container job-pricing (max-width: 760px) {
+  .job-pricing {
+    padding: 16px;
+  }
+  .job-quotation-facts,
+  .job-quotation-form,
+  .job-pricing-editor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .job-pricing-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .job-pricing-grand {
+    grid-column: 1 / -1;
+  }
+}
+@container job-pricing (max-width: 440px) {
+  .job-quotation-facts,
+  .job-quotation-form,
+  .job-pricing-editor {
+    grid-template-columns: 1fr;
+  }
+  .job-pricing-wide-2 {
+    grid-column: auto;
+  }
+  .job-pricing-head {
+    flex-wrap: wrap;
+  }
+  .job-pricing-days-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .job-pricing-days-head label {
+    width: auto;
+  }
+}
