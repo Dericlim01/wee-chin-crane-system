@@ -14,8 +14,10 @@ export type JobResource = {
   id: string;
   displayName?: string;
   registrationNumber?: string | null;
+  assetCode?: string;
+  type?: string;
   issues: string[];
-  conflicts?: { reference?: string; message?: string }[];
+  conflicts?: { reference?: string; title?: string; message?: string }[];
 };
 
 export type AssignmentPeriod = {

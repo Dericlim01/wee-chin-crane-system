@@ -254,6 +254,41 @@ export function BreakdownCaseRegister({
                 onChange={(v) => filter('to', v)}
               />
             </div>
+            <div className="register-pagination">
+              <p>
+                {data?.total ?? 0} {data?.total === 1 ? 'case' : 'cases'} · Page {query.page} of{' '}
+                {pageCount}
+              </p>
+              <div className="register-pagination-controls">
+                <label>
+                  Records per page
+                  <select
+                    value={query.pageSize}
+                    onChange={(e) =>
+                      setQuery((q) => ({ ...q, pageSize: Number(e.target.value), page: 1 }))
+                    }
+                  >
+                    {[5, 10, 20, 50, 100].map((n) => (
+                      <option key={n} value={n}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button
+                  disabled={loading || query.page === 1}
+                  onClick={() => setQuery((q) => ({ ...q, page: q.page - 1 }))}
+                >
+                  Previous
+                </button>
+                <button
+                  disabled={loading || query.page * query.pageSize >= (data?.total ?? 0)}
+                  onClick={() => setQuery((q) => ({ ...q, page: q.page + 1 }))}
+                >
+                  Next
+                </button>
+              </div>
+            </div>
             {error ? (
               <p className="notice error" role="alert">
                 {error} <button onClick={() => setRevision((n) => n + 1)}>Retry cases</button>
@@ -324,41 +359,6 @@ export function BreakdownCaseRegister({
                 ))}
               </div>
             )}
-            <div className="register-pagination">
-              <p>
-                {data?.total ?? 0} {data?.total === 1 ? 'case' : 'cases'} · Page {query.page} of{' '}
-                {pageCount}
-              </p>
-              <div className="register-pagination-controls">
-                <label>
-                  Records per page
-                  <select
-                    value={query.pageSize}
-                    onChange={(e) =>
-                      setQuery((q) => ({ ...q, pageSize: Number(e.target.value), page: 1 }))
-                    }
-                  >
-                    {[5, 10, 20, 50, 100].map((n) => (
-                      <option key={n} value={n}>
-                        {n}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <button
-                  disabled={loading || query.page === 1}
-                  onClick={() => setQuery((q) => ({ ...q, page: q.page - 1 }))}
-                >
-                  Previous
-                </button>
-                <button
-                  disabled={loading || query.page * query.pageSize >= (data?.total ?? 0)}
-                  onClick={() => setQuery((q) => ({ ...q, page: q.page + 1 }))}
-                >
-                  Next
-                </button>
-              </div>
-            </div>
           </>
         )}
       </section>

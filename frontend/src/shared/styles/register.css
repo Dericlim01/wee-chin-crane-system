@@ -385,7 +385,8 @@ button.summary-card:hover {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 20px;
+  /* Above the results, so paging never needs scrolling to the bottom. */
+  margin: 0 0 14px;
 }
 .register-pagination > p {
   display: flex;
@@ -503,4 +504,38 @@ button.summary-card:hover {
   .register-pagination-controls {
     flex-wrap: wrap;
   }
+}
+
+/* A crane's registration, styled like a number plate (VehiclePlate). */
+.vehicle-plate-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.vehicle-plate {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 5px;
+  background: #16241f;
+  color: #fff;
+  font-size: 0.95em;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.vehicle-plate.is-missing {
+  border: 1px dashed #9aa9a2;
+  background: #f3f5f4;
+  color: #56645d;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.vehicle-plate-detail {
+  color: #6b7f77;
+  font-size: 0.85em;
+  font-weight: 500;
 }

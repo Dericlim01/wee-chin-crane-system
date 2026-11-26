@@ -1,3 +1,4 @@
+import { VehiclePlate } from '../../shared/ui/VehiclePlate';
 import { useEffect, useState } from 'react';
 import type { Session } from '../../app/types';
 import { documentPath, pagePath } from '../../app/routes';
@@ -365,11 +366,15 @@ export function OfficeOverview({
                                   <span>
                                     {assignment.vehicleOthers
                                       ? assignment.vehicleOtherDetails || 'Other crane / vehicle'
-                                      : assignment.vehicles
-                                          .map((vehicle) =>
-                                            resourceLabel('vehicle', vehicle.identity),
-                                          )
-                                          .join(', ') || 'No vehicle assigned'}
+                                      : assignment.vehicles.length
+                                        ? assignment.vehicles.map((vehicle, i) => (
+                                            <VehiclePlate
+                                              key={i}
+                                              registration={vehicle.identity.registrationNumber}
+                                              assetCode={vehicle.identity.assetCode}
+                                            />
+                                          ))
+                                        : 'No vehicle assigned'}
                                   </span>
                                 </p>
                                 <p>

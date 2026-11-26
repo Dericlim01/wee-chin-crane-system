@@ -1,3 +1,4 @@
+import { VehiclePlate } from '../../../shared/ui/VehiclePlate';
 import { useState } from 'react';
 import { api, ApiError } from '../../../shared/api/client';
 import type { Job } from '../jobs.types';
@@ -125,7 +126,13 @@ export function MonthlyJob({
                 <dd>
                   {period.vehicleOthers
                     ? `Others${period.vehicleOtherDetails ? ': ' + period.vehicleOtherDetails : ''}`
-                    : period.vehicles.map((v) => resourceLabel('vehicle', v.identity)).join(', ')}
+                    : period.vehicles.map((v) => (
+                        <VehiclePlate
+                          key={v.id}
+                          registration={v.identity.registrationNumber}
+                          assetCode={v.identity.assetCode}
+                        />
+                      ))}
                 </dd>
               </div>
               <div>

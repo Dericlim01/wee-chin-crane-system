@@ -31,6 +31,42 @@ export function StaffTable({
           Updating staff…
         </p>
       )}
+      <div className="register-pagination staff-pagination">
+        <p aria-live="polite" aria-atomic="true">
+          <StaffIcon name="list" />
+          {data.total} record{data.total === 1 ? '' : 's'} · Page {query.page} of {pages}
+        </p>
+        <div className="register-pagination-controls">
+          <label>
+            Records per page
+            <select
+              value={query.pageSize}
+              disabled={loading}
+              onChange={(e) => onQuery({ pageSize: Number(e.target.value), page: 1 })}
+            >
+              {[5, 10, 20, 50, 100].map((size) => (
+                <option key={size}>{size}</option>
+              ))}
+            </select>
+          </label>
+          <nav className="register-pagination-controls" aria-label="Staff pagination">
+            <button
+              disabled={loading || query.page <= 1}
+              onClick={() => onQuery({ page: query.page - 1 })}
+            >
+              <StaffIcon name="previous" />
+              Previous
+            </button>
+            <button
+              disabled={loading || query.page >= pages}
+              onClick={() => onQuery({ page: query.page + 1 })}
+            >
+              Next
+              <StaffIcon name="next" />
+            </button>
+          </nav>
+        </div>
+      </div>
       <div className="staff-table-scroll" tabIndex={0} aria-label="Scrollable staff table">
         <table>
           <caption className="sr-only">
@@ -127,42 +163,6 @@ export function StaffTable({
             )}
           </tbody>
         </table>
-      </div>
-      <div className="register-pagination staff-pagination">
-        <p aria-live="polite" aria-atomic="true">
-          <StaffIcon name="list" />
-          {data.total} record{data.total === 1 ? '' : 's'} · Page {query.page} of {pages}
-        </p>
-        <div className="register-pagination-controls">
-          <label>
-            Records per page
-            <select
-              value={query.pageSize}
-              disabled={loading}
-              onChange={(e) => onQuery({ pageSize: Number(e.target.value), page: 1 })}
-            >
-              {[5, 10, 20, 50, 100].map((size) => (
-                <option key={size}>{size}</option>
-              ))}
-            </select>
-          </label>
-          <nav className="register-pagination-controls" aria-label="Staff pagination">
-            <button
-              disabled={loading || query.page <= 1}
-              onClick={() => onQuery({ page: query.page - 1 })}
-            >
-              <StaffIcon name="previous" />
-              Previous
-            </button>
-            <button
-              disabled={loading || query.page >= pages}
-              onClick={() => onQuery({ page: query.page + 1 })}
-            >
-              Next
-              <StaffIcon name="next" />
-            </button>
-          </nav>
-        </div>
       </div>
     </div>
   );

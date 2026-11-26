@@ -14,11 +14,9 @@
   position: relative;
 }
 .job-inline-page > .job-detail-back {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: -24px;
-  left: 16px;
-  margin: 0;
+  margin: 0 0 12px;
   box-shadow: 0 2px 7px #173c300b;
 }
 .job-inline-page .job-detail-hero {

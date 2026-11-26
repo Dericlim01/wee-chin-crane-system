@@ -539,6 +539,26 @@ export function Maintenance({
         !error &&
         data && (
           <>
+            <div className="register-pagination">
+              <p>
+                {data.total} {data.total === 1 ? 'record' : 'records'} · Page {query.page} of{' '}
+                {pageCount}
+              </p>
+              <div className="register-pagination-controls">
+                <button
+                  disabled={query.page === 1}
+                  onClick={() => setQuery((q) => ({ ...q, page: q.page - 1 }))}
+                >
+                  Previous
+                </button>
+                <button
+                  disabled={query.page * 20 >= data.total}
+                  onClick={() => setQuery((q) => ({ ...q, page: q.page + 1 }))}
+                >
+                  Next
+                </button>
+              </div>
+            </div>
             {!data.items.length ? (
               <p className="register-empty">
                 No maintenance records found. Change the filters or record completed work.
@@ -589,26 +609,6 @@ export function Maintenance({
                 ))}
               </div>
             )}
-            <div className="register-pagination">
-              <p>
-                {data.total} {data.total === 1 ? 'record' : 'records'} · Page {query.page} of{' '}
-                {pageCount}
-              </p>
-              <div className="register-pagination-controls">
-                <button
-                  disabled={query.page === 1}
-                  onClick={() => setQuery((q) => ({ ...q, page: q.page - 1 }))}
-                >
-                  Previous
-                </button>
-                <button
-                  disabled={query.page * 20 >= data.total}
-                  onClick={() => setQuery((q) => ({ ...q, page: q.page + 1 }))}
-                >
-                  Next
-                </button>
-              </div>
-            </div>
           </>
         )
       )}

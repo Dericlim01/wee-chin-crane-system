@@ -1,6 +1,7 @@
+import { VehiclePlate } from '../../../shared/ui/VehiclePlate';
 import { useId, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import type { JobResource } from '../jobs.types';
-import { resourceLabel } from '../jobs.utils';
+import { resourceLabel, resourceUnavailable } from '../jobs.utils';
 
 export function ResourceListbox({
   kind,
@@ -37,6 +38,8 @@ export function ResourceListbox({
   const changeActive = onActiveIndexChange ?? setActive;
   function toggle(item: JobResource) {
     if (disabled) return;
+    // Unavailable workers and vehicles can be removed but not added.
+    if (resourceUnavailable(item) && !selected.includes(item.id)) return;
     onChange(
       selected.includes(item.id)
         ? selected.filter((value) => value !== item.id)
@@ -86,8 +89,9 @@ export function ResourceListbox({
           key={item.id}
           id={`${id}-${index}`}
           role="option"
-          className={`job-resource ${index === focused ? 'is-active' : ''}`}
+          className={`job-resource ${index === focused ? 'is-active' : ''}${resourceUnavailable(item) ? ' is-unavailable' : ''}`}
           aria-selected={selected.includes(item.id)}
+          aria-disabled={resourceUnavailable(item) && !selected.includes(item.id)}
           onClick={() => {
             (searchInput?.current ?? root.current)?.focus();
             changeActive(index);
@@ -98,15 +102,26 @@ export function ResourceListbox({
             {selected.includes(item.id) ? '✓' : ''}
           </span>
           <span className="job-resource-label">
-            {resourceLabel(kind, item)}
-            {!!item.issues.length && <small>{item.issues.join(' ')}</small>}
-            {!!item.conflicts?.length && (
-              <small>
-                Reserved:{' '}
-                {item.conflicts
-                  .map((conflict) => conflict.reference || conflict.message)
-                  .join(', ')}{' '}
-                (may include this job's current booking)
+            {kind === 'vehicle' ? (
+              <VehiclePlate
+                registration={item.registrationNumber}
+                assetCode={item.assetCode}
+                detail={[item.assetCode, item.type].filter(Boolean).join(' · ')}
+              />
+            ) : (
+              resourceLabel(kind, item)
+            )}
+            {resourceUnavailable(item) && (
+              <small className="job-resource-reason">
+                {selected.includes(item.id) ? 'Selected but unavailable: ' : 'Unavailable: '}
+                {[
+                  ...item.issues,
+                  ...(item.conflicts ?? []).map(
+                    (c) =>
+                      'Booked: ' +
+                      (c.reference ? c.reference + (c.title ? ' · ' + c.title : '') : c.message),
+                  ),
+                ].join(' ')}
               </small>
             )}
           </span>

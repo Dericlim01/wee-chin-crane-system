@@ -1,3 +1,4 @@
+import { VehiclePlate, vehicleDetail } from '../../../shared/ui/VehiclePlate';
 import type { ReactNode } from 'react';
 import type { JobFormController } from '../hooks/useJobForm';
 import type { Job } from '../jobs.types';
@@ -60,10 +61,15 @@ export function JobDetailFields({ job, editor }: { job: Job; editor?: JobFormCon
           <ul>
             {items.map((item) => (
               <li key={item.id}>
-                {resourceLabel(kind, item.identity)}
-                {kind === 'vehicle'
-                  ? ` · ${item.identity.brand ?? ''} ${item.identity.model ?? ''}`
-                  : ''}
+                {kind === 'vehicle' ? (
+                  <VehiclePlate
+                    registration={item.identity.registrationNumber}
+                    assetCode={item.identity.assetCode}
+                    detail={vehicleDetail(item.identity)}
+                  />
+                ) : (
+                  resourceLabel(kind, item.identity)
+                )}
               </li>
             ))}
           </ul>

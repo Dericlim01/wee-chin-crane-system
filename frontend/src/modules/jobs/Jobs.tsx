@@ -5,6 +5,7 @@ import { JobForm } from './components/JobForm';
 import { JobDetail } from './components/JobDetail';
 import { JobIcon } from './components/JobIcon';
 import { FleetLandscape } from '../../shared/illustrations/FleetLandscape';
+import { VehiclePlate } from '../../shared/ui/VehiclePlate';
 import { Job, Props } from './jobs.types';
 import { display, errorText, resourceLabel } from './jobs.utils';
 export function Jobs({
@@ -325,80 +326,6 @@ export function Jobs({
           <DateField label="Start date" value={filters.from} onChange={(v) => filter('from', v)} />
           <DateField label="End date" value={filters.to} onChange={(v) => filter('to', v)} />
         </div>
-        {error && (
-          <p className="notice error" role="alert">
-            {error}
-          </p>
-        )}
-        {loading ? (
-          <p role="status">Loading jobs…</p>
-        ) : jobs?.items.length ? (
-          <div className="job-register">
-            {jobs.items.map((job) => (
-              <article className="job-card jobs-result-card" key={job.id}>
-                <span className="jobs-result-icon">
-                  <JobIcon name="hook" />
-                </span>
-                <div className="jobs-result-main">
-                  <h3>
-                    {job.reference} · {job.title}
-                  </h3>
-                  <p className="jobs-result-meta">
-                    <JobIcon name="site" /> {job.site}
-                  </p>
-                  <p className="jobs-result-meta">
-                    <JobIcon name="calendar" /> {display(job.plannedStart)} –{' '}
-                    {display(job.plannedEnd)}
-                  </p>
-                  <p className="jobs-result-resources">
-                    <span>
-                      <JobIcon name="worker" /> {job.workers.length}{' '}
-                      {job.workers.length === 1 ? 'worker' : 'workers'}
-                    </span>
-                    <span>
-                      <JobIcon name="vehicle" />{' '}
-                      {job.vehicles
-                        .map((vehicle) => resourceLabel('vehicle', vehicle.identity))
-                        .join(', ') ||
-                        (job.vehicleOthers
-                          ? job.vehicleOtherDetails || 'Other vehicle'
-                          : 'No vehicle')}
-                    </span>
-                  </p>
-                </div>
-                <div className="jobs-result-side">
-                  <span className={`jobs-state-badge state-${job.state}`}>
-                    <JobIcon
-                      name={
-                        job.state === 'scheduled'
-                          ? 'calendar'
-                          : job.state === 'cancelled'
-                            ? 'cancel'
-                            : 'notes'
-                      }
-                    />{' '}
-                    {job.state}
-                  </span>
-                  {job.hireType === 'monthly' && (
-                    <span className="jobs-hire-badge">Monthly hire</span>
-                  )}
-                  {job.needsReview && (
-                    <strong className="jobs-review-badge">
-                      <JobIcon name="warning" /> Needs review
-                    </strong>
-                  )}
-                  <button onClick={() => (onNavigate ? onNavigate(job.id) : void open(job.id))}>
-                    View details <JobIcon name="next" />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p className="jobs-empty">
-            No matching jobs. Try changing the filters or create a new job.
-          </p>
-        )}
         <div className="jobs-pagination">
           <p>
             {jobs?.total ?? 0} jobs <span>·</span> Page {filters.page} of{' '}
@@ -440,6 +367,91 @@ export function Jobs({
             </button>
           </div>
         </div>
+        {error && (
+          <p className="notice error" role="alert">
+            {error}
+          </p>
+        )}
+        {loading ? (
+          <p role="status">Loading jobs…</p>
+        ) : jobs?.items.length ? (
+          <div className="job-register">
+            {jobs.items.map((job) => (
+              <article className="job-card jobs-result-card" key={job.id}>
+                <span className="jobs-result-icon">
+                  <JobIcon name="hook" />
+                </span>
+                <div className="jobs-result-main">
+                  <h3>
+                    {job.reference} · {job.title}
+                  </h3>
+                  <p className="jobs-result-chips">
+                    <span className={`jobs-state-badge state-${job.state}`}>
+                      <JobIcon
+                        name={
+                          job.state === 'scheduled'
+                            ? 'calendar'
+                            : job.state === 'cancelled'
+                              ? 'cancel'
+                              : 'notes'
+                        }
+                      />{' '}
+                      {job.state}
+                    </span>
+                    <span className="jobs-hire-badge">
+                      {job.hireType === 'monthly' ? 'Monthly hire' : 'Daily / one-off'}
+                    </span>
+                    {job.needsReview && (
+                      <strong className="jobs-review-badge">
+                        <JobIcon name="warning" /> Needs review
+                      </strong>
+                    )}
+                  </p>
+                  <p className="jobs-result-meta">
+                    <JobIcon name="site" /> {job.site}
+                  </p>
+                  <p className="jobs-result-meta">
+                    <JobIcon name="calendar" /> {display(job.plannedStart)} –{' '}
+                    {display(job.plannedEnd)}
+                  </p>
+                  <p className="jobs-result-resources">
+                    <span>
+                      <JobIcon name="worker" /> {job.workers.length}{' '}
+                      {job.workers.length === 1 ? 'worker' : 'workers'}
+                    </span>
+                    <span className="jobs-result-vehicles">
+                      <JobIcon name="vehicle" />
+                      {job.vehicles.length ? (
+                        job.vehicles.map((vehicle) => (
+                          <VehiclePlate
+                            key={vehicle.id}
+                            registration={vehicle.identity.registrationNumber}
+                            assetCode={vehicle.identity.assetCode}
+                          />
+                        ))
+                      ) : (
+                        <span>
+                          {job.vehicleOthers
+                            ? job.vehicleOtherDetails || 'Other vehicle'
+                            : 'No vehicle'}
+                        </span>
+                      )}
+                    </span>
+                  </p>
+                </div>
+                <div className="jobs-result-side">
+                  <button onClick={() => (onNavigate ? onNavigate(job.id) : void open(job.id))}>
+                    View details <JobIcon name="next" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="jobs-empty">
+            No matching jobs. Try changing the filters or create a new job.
+          </p>
+        )}
       </section>
     </div>
   );
