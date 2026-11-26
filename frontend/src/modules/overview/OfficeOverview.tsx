@@ -346,6 +346,10 @@ export function OfficeOverview({
                               <PinIcon />
                               {job.site}
                             </p>
+                            <p className="overview-dates" title="Start and end, Malaysia time">
+                              <CalendarIcon />
+                              {jobDateTime(job.plannedStart)} → {jobDateTime(job.plannedEnd)}
+                            </p>
                             {job.assignments.map((assignment, index) => (
                               <div className="overview-assignment" key={index}>
                                 {job.assignments.length > 1 && (
@@ -610,6 +614,21 @@ function Icon({ children }: { children: React.ReactNode }) {
     </svg>
   );
 }
+/** dd/mm/yyyy HH:mm in Malaysia time, for a job's start and end. */
+function jobDateTime(value: string) {
+  return new Date(value)
+    .toLocaleString('en-GB', {
+      timeZone: 'Asia/Kuala_Lumpur',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    })
+    .replace(',', '');
+}
+
 function CalendarIcon() {
   return (
     <Icon>
