@@ -8,6 +8,7 @@ import { formatJobDate } from '../job-dates';
 import { JobHistory } from './JobHistory';
 import { JobIcon } from './JobIcon';
 import { JobWorkRecords } from './JobWorkRecords';
+import { JobPricing } from './JobPricing';
 import { MonthlyJob } from './MonthlyJob';
 import '../job-detail.css';
 import '../job-inline-edit.css';
@@ -296,6 +297,9 @@ export function JobDetail({
           onAccessError={onAccessError}
         />
       </section>
+      {can('prices.read') && (
+        <JobPricing jobId={job.id} jobVersion={job.version} onAccessError={onAccessError} />
+      )}
       {can('history') && (
         <JobHistory key={`${job.id}-${job.version}`} id={job.id} onAccessError={onAccessError} />
       )}

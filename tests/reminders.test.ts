@@ -27,7 +27,7 @@ async function waitFor(check:()=>Promise<boolean>){const end=Date.now()+3000;whi
 before(async()=>{await migrate();});
 beforeEach(async()=>{
  now=new Date('2026-10-08T04:00:00Z');
- await pool.query('TRUNCATE notifications,work_requests,work_locations,work_sessions,job_worker_reservations,job_vehicle_reservations,job_workers,job_vehicles,jobs,worker_profiles,breakdown_notification_reads,breakdown_notifications,breakdown_notes,breakdown_reports,repair_maintenance,repair_progress,repair_cases,maintenance_parts,maintenance_records,reminder_reads,expiry_reminders,document_terms,vehicle_document_settings,vehicles,users,session,audit_log,login_attempts');await pool.query('UPDATE security_settings SET login_required=true');
+ await pool.query('TRUNCATE job_day_charges,job_quotations,notifications,work_requests,work_locations,work_sessions,job_worker_reservations,job_vehicle_reservations,job_workers,job_vehicles,jobs,worker_profiles,breakdown_notification_reads,breakdown_notifications,breakdown_notes,breakdown_reports,repair_maintenance,repair_progress,repair_cases,maintenance_parts,maintenance_records,reminder_reads,expiry_reminders,document_terms,vehicle_document_settings,vehicles,users,session,audit_log,login_attempts');await pool.query('UPDATE security_settings SET login_required=true');
  const hash=await bcrypt.hash(password,4);
  for(const [name,role]of [['admin','admin'],['clerk','clerk'],['other','clerk'],['supervisor','supervisor'],['worker','worker']]){const id=randomUUID();if(name==='admin')adminId=id;await pool.query('INSERT INTO users(id,username,display_name,password_hash,role) VALUES($1,$2,$3,$4,$5)',[id,`rem_${name}`,name,hash,role]);}
  const permissions=(await pool.query('SELECT name FROM permissions')).rows.map(r=>r.name);
@@ -45,7 +45,7 @@ test('reminder exact thresholds and Malaysia midnight use an injectable clock',a
  assert.equal((await pool.query('SELECT count(*) FROM expiry_reminders')).rows[0].count,'4');
  assert.equal((await pool.query('SELECT count(*) FROM expiry_reminders WHERE active')).rows[0].count,'1');
  // Previously relevant milestones vanish on the date boundary even before evaluation.
- now=new Date('2026-10-21T04:00:00Z');await pool.query('TRUNCATE work_requests,work_locations,work_sessions,job_worker_reservations,job_vehicle_reservations,job_workers,job_vehicles,jobs,worker_profiles,breakdown_notification_reads,breakdown_notifications,breakdown_notes,breakdown_reports,reminder_reads,expiry_reminders');await service.evaluate();assert.equal((await inbox(a)).items[0].kind,'due_7');now=new Date('2026-10-21T16:00:00Z');assert.equal((await inbox(a)).total,0);await service.evaluate();assert.equal((await inbox(a)).items[0].kind,'expires_today');
+ now=new Date('2026-10-21T04:00:00Z');await pool.query('TRUNCATE job_day_charges,job_quotations,work_requests,work_locations,work_sessions,job_worker_reservations,job_vehicle_reservations,job_workers,job_vehicles,jobs,worker_profiles,breakdown_notification_reads,breakdown_notifications,breakdown_notes,breakdown_reports,reminder_reads,expiry_reminders');await service.evaluate();assert.equal((await inbox(a)).items[0].kind,'due_7');now=new Date('2026-10-21T16:00:00Z');assert.equal((await inbox(a)).total,0);await service.evaluate();assert.equal((await inbox(a)).items[0].kind,'expires_today');
 });
 
 test('catch-up produces only the current milestone and persistent constraints deduplicate restarts and races',async()=>{

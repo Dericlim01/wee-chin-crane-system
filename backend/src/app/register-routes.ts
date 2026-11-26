@@ -6,7 +6,7 @@ import { installAuthRoutes } from './modules/auth/auth.routes.js';
 import { requirePermission } from './modules/auth/auth.service.js';
 import { installBreakdownRoutes } from './modules/breakdowns/index.js';
 import { installDocumentRoutes } from './modules/documents/index.js';
-import { installJobRoutes } from './modules/jobs/index.js';
+import { installJobPricingRoutes, installJobRoutes } from './modules/jobs/index.js';
 import { installMaintenanceRoutes } from './modules/maintenance/index.js';
 import { installNotificationRoutes } from './modules/notifications/index.js';
 import { installReminderRoutes, type Clock } from './modules/reminders/index.js';
@@ -26,6 +26,7 @@ export function registerRoutes(app: Express, cfg: AppConfig, clock: Clock) {
   installStaffRoutes(app);
   installWorkerRoutes(app, { requirePermission, audit });
   installJobRoutes(app, { requirePermission, audit });
+  installJobPricingRoutes(app, { requirePermission, audit });
   installWorkRoutes(app, { requirePermission, audit }, clock);
   installReportRoutes(app, { requirePermission }, clock);
   installBreakdownRoutes(app, { requirePermission, audit }, clock);

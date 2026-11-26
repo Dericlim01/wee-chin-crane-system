@@ -1,4 +1,4 @@
-// Match the grants seeded by migrations 001–011. New permissions require explicit defaults.
+// Match the grants seeded by migrations 001–021. New permissions require explicit defaults.
 const base = ['app.access', 'vehicles.read', 'documents.read'];
 const office = [
   ...base,
@@ -42,6 +42,8 @@ const office = [
 const defaults: Record<string, readonly string[]> = {
   admin: [
     ...office,
+    'jobs.prices.read',
+    'jobs.prices.edit',
     'users.manage',
     'roles.manage',
     'settings.manage',
@@ -57,8 +59,9 @@ const defaults: Record<string, readonly string[]> = {
     'work.own.read',
     'work.own.record',
   ],
-  clerk: office,
-  supervisor: office,
+  // Job prices (migration 021): clerks view them, supervisors also edit them.
+  clerk: [...office, 'jobs.prices.read'],
+  supervisor: [...office, 'jobs.prices.read', 'jobs.prices.edit'],
   worker: [
     ...base,
     'maintenance.read',

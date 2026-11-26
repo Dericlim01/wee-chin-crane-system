@@ -1,3 +1,4 @@
+import { withoutLaterPermissions } from './helpers/later-permissions.js';
 import { expectedCasingRows } from './helpers/casing-upgrade.js';
 import { before, beforeEach, afterEach, after, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,7 +33,7 @@ const initialTypes = [
 ] as const;
 async function clean() {
   await pool.query(
-    'TRUNCATE notifications,work_requests,work_locations,work_sessions,job_worker_reservations,job_vehicle_reservations,job_workers,job_vehicles,jobs,worker_profiles,breakdown_notification_reads,breakdown_notifications,breakdown_notes,breakdown_reports,repair_maintenance,repair_progress,repair_cases,maintenance_parts,maintenance_records,reminder_reads,expiry_reminders,document_terms,vehicle_document_settings,vehicles,users,session,audit_log,login_attempts',
+    'TRUNCATE job_day_charges,job_quotations,notifications,work_requests,work_locations,work_sessions,job_worker_reservations,job_vehicle_reservations,job_workers,job_vehicles,jobs,worker_profiles,breakdown_notification_reads,breakdown_notifications,breakdown_notes,breakdown_reports,repair_maintenance,repair_progress,repair_cases,maintenance_parts,maintenance_records,reminder_reads,expiry_reminders,document_terms,vehicle_document_settings,vehicles,users,session,audit_log,login_attempts',
   );
   await pool.query(
     "DELETE FROM vehicle_types WHERE code NOT IN ('crane','truck','pickup','forklift','other')",
@@ -761,7 +762,7 @@ test('012 preserves populated 011 records, sessions, document defaults and custo
     await migrate(db);
     for (const [index, table] of tables.entries())
       assert.deepEqual(
-        (await db.query(`SELECT * FROM ${table} ORDER BY 1`)).rows,
+        withoutLaterPermissions(table, (await db.query(`SELECT * FROM ${table} ORDER BY 1`)).rows),
         before[index].rows.map((row) =>
           expectedCasingRows(table, [table === 'vehicles' ? { ...row, working_height_metres: null, variant: null } : row])[0],
         ),

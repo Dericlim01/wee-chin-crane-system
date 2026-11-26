@@ -27,7 +27,7 @@ function update(v:Vehicle,patch:Record<string,unknown>={}){return{assetCode:v.as
 async function grants(role:string,permissions:string[]){await pool.query('DELETE FROM role_permissions WHERE role=$1',[role]);for(const p of permissions)await pool.query('INSERT INTO role_permissions VALUES($1,$2)',[role,p]);}
 before(async()=>{await migrate();});
 beforeEach(async()=>{
-  await pool.query('TRUNCATE notifications,work_requests,work_locations,work_sessions,job_worker_reservations,job_vehicle_reservations,job_workers,job_vehicles,jobs,worker_profiles,breakdown_notification_reads,breakdown_notifications,breakdown_notes,breakdown_reports,repair_maintenance,repair_progress,repair_cases,maintenance_parts,maintenance_records,reminder_reads,expiry_reminders,document_terms,vehicle_document_settings,vehicles,users,session,audit_log,login_attempts');
+  await pool.query('TRUNCATE job_day_charges,job_quotations,notifications,work_requests,work_locations,work_sessions,job_worker_reservations,job_vehicle_reservations,job_workers,job_vehicles,jobs,worker_profiles,breakdown_notification_reads,breakdown_notifications,breakdown_notes,breakdown_reports,repair_maintenance,repair_progress,repair_cases,maintenance_parts,maintenance_records,reminder_reads,expiry_reminders,document_terms,vehicle_document_settings,vehicles,users,session,audit_log,login_attempts');
   await pool.query('UPDATE security_settings SET login_required=true');
   const hash=await bcrypt.hash(password,4);
   for(const role of ['admin','supervisor','clerk','worker']){ids[role]=randomUUID();await pool.query('INSERT INTO users(id,username,display_name,password_hash,role) VALUES($1,$2,$3,$4,$3)',[ids[role],`vehicle_${role}`,role,hash]);}
