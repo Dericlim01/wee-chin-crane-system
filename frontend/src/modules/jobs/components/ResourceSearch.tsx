@@ -1,3 +1,4 @@
+import { resourceUnavailable } from '../jobs.utils';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import type { JobResource } from '../jobs.types';
 import { ResourceListbox } from './ResourceListbox';
@@ -83,6 +84,8 @@ export function ResourceSearch({
       event.preventDefault();
       if (expanded && items[focused]) {
         const id = items[focused].id;
+        // Unavailable workers and vehicles can be removed but not added.
+        if (resourceUnavailable(items[focused]) && !selected.includes(id)) return;
         onChange(
           selected.includes(id) ? selected.filter((value) => value !== id) : [...selected, id],
         );

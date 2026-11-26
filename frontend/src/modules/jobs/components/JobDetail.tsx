@@ -9,6 +9,7 @@ import { JobHistory } from './JobHistory';
 import { JobIcon } from './JobIcon';
 import { JobWorkRecords } from './JobWorkRecords';
 import { JobPricing } from './JobPricing';
+import { JobErrorBanner } from './JobErrorBanner';
 import { MonthlyJob } from './MonthlyJob';
 import '../job-detail.css';
 import '../job-inline-edit.css';
@@ -159,33 +160,18 @@ export function JobDetail({
           </div>
         </div>
         {editing && editor.error && (
-          <div
-            ref={editor.alert}
-            tabIndex={-1}
-            className="notice error job-inline-error"
-            role="alert"
-          >
-            {editor.error}
-            {Object.keys(editor.errors).length > 0 && (
-              <ul>
-                {Object.entries(editor.errors).map(([key, message]) => (
-                  <li key={key}>{message}</li>
-                ))}
-              </ul>
-            )}
-            Entered values are preserved.
-            {editor.conflict && (
-              <button
-                type="button"
-                onClick={() => {
-                  cancelEditing();
-                  onRefresh();
-                }}
-              >
-                Reload job (discards unsaved values)
-              </button>
-            )}
-          </div>
+          <JobErrorBanner
+            className="job-inline-error"
+            error={editor.error}
+            problems={editor.problems}
+            errors={editor.errors}
+            conflict={editor.conflict}
+            alert={editor.alert}
+            onReload={() => {
+              cancelEditing();
+              onRefresh();
+            }}
+          />
         )}
         <form
           id={formId}
@@ -252,10 +238,38 @@ export function JobDetail({
             </p>
           ))}
         {job.state === 'cancelled' && (
-          <p className="notice">
-            Cancelled · read-only{job.cancellationReason ? ': ' + job.cancellationReason : ''}.
-            Reservations released.
-          </p>
+          <div className="job-cancelled-notice" role="note">
+            <span className="job-error-icon">
+              <JobIcon name="cancel" />
+            </span>
+            <div>
+              <strong>This job was cancelled</strong>
+              <dl>
+                <div>
+                  <dt>Reason</dt>
+                  <dd>{job.cancellationReason || 'Not recorded'}</dd>
+                </div>
+                {job.cancelledAt && (
+                  <div>
+                    <dt>Cancelled on</dt>
+                    <dd>
+                      {new Date(job.cancelledAt).toLocaleString('en-GB', {
+                        timeZone: 'Asia/Kuala_Lumpur',
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hourCycle: 'h23',
+                      })}{' '}
+                      (Malaysia time)
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              <p>This job is read-only. Its worker and vehicle bookings were released.</p>
+            </div>
+          </div>
         )}
         {!editing && (
           <div className="job-detail-actions">

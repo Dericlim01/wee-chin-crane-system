@@ -1,3 +1,4 @@
+import { JobErrorBanner } from './JobErrorBanner';
 import { Job } from '../jobs.types';
 import { useJobForm } from '../hooks/useJobForm';
 import { DateField } from '../../../shared/forms/DateField';
@@ -24,6 +25,7 @@ export function JobForm({
     fieldProps,
     issue,
     errors,
+    problems,
     error,
     conflict,
     busy,
@@ -59,22 +61,14 @@ export function JobForm({
         Times are Malaysia time.
       </p>
       {error && (
-        <div ref={alert} tabIndex={-1} className="notice error" role="alert">
-          {error}
-          {Object.keys(errors).length > 0 && (
-            <ul>
-              {Object.entries(errors).map(([key, message]) => (
-                <li key={key}>{message}</li>
-              ))}
-            </ul>
-          )}{' '}
-          Entered values are preserved.
-          {conflict && record && (
-            <button type="button" onClick={onCancel}>
-              Reload job (discards unsaved values)
-            </button>
-          )}
-        </div>
+        <JobErrorBanner
+          error={error}
+          problems={problems}
+          errors={errors}
+          conflict={conflict}
+          alert={alert}
+          onReload={record ? onCancel : undefined}
+        />
       )}
       <form ref={form} noValidate onSubmit={(e) => void submit(e)}>
         {mode === 'cancel' ? (

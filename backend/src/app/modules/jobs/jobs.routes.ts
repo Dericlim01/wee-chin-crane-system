@@ -216,8 +216,11 @@ export function installJobRoutes(app: Express, { requirePermission, audit }: Dep
         400,
         'Scheduling requires start/end, a worker selection or Others, and a vehicle selection or Others.',
       );
+    // Collect every reason first, so the office sees all of them at once, next to the field.
+    const problems: { field: string; message: string }[] = [];
     const issues = d.skipEligibility ? [] : await eligibility(db, d.workerIds, d.vehicleIds);
-    if (issues.length) throw new HttpError(409, 'Cannot schedule: ' + issues.join(' '));
+    for (const message of issues)
+      problems.push({ field: message.startsWith('Worker') ? 'workerIds' : 'vehicleIds', message });
     for (const kind of ['worker', 'vehicle']) {
       const selected = kind === 'worker' ? d.workerIds : d.vehicleIds;
       const found = (
@@ -226,24 +229,27 @@ export function installJobRoutes(app: Express, { requirePermission, audit }: Dep
           [selected, id, d.plannedStart, d.plannedEnd],
         )
       ).rows;
-      if (found.length) {
-        const messages = [];
-        for (const f of found) {
-          const resource = (
-            await db.query(
-              kind === 'worker'
-                ? 'SELECT display_name AS label FROM worker_profiles WHERE id=$1'
-                : "SELECT coalesce(nullif(registration_number,''),'Registration not recorded') AS label FROM vehicles WHERE id=$1",
-              [f.id],
-            )
-          ).rows[0].label;
-          messages.push(
-            `${kind} ${resource}: ${a.permissions.includes('jobs.all') ? f.reference + ' · ' + f.title + ' · ' + f.site : 'another scheduled job (details restricted)'}`,
-          );
-        }
-        throw new HttpError(409, 'Reservation overlap: ' + messages.join('; '));
+      for (const f of found) {
+        const resource = (
+          await db.query(
+            kind === 'worker'
+              ? 'SELECT display_name AS label FROM worker_profiles WHERE id=$1'
+              : "SELECT coalesce(nullif(registration_number,''),'Registration not recorded') AS label FROM vehicles WHERE id=$1",
+            [f.id],
+          )
+        ).rows[0].label;
+        problems.push({
+          field: kind === 'worker' ? 'workerIds' : 'vehicleIds',
+          message: `${kind === 'worker' ? 'Worker' : 'Vehicle'} ${resource} is already booked at this time: ${a.permissions.includes('jobs.all') ? f.reference + ' · ' + f.title + ' · ' + f.site : 'another scheduled job (details restricted)'}.`,
+        });
       }
     }
+    if (problems.length)
+      throw new HttpError(
+        409,
+        'This job cannot be scheduled with the selected workers or vehicles.',
+        problems,
+      );
   }
   async function setAssignments(db: DB, id: string, d: any) {
     for (const kind of ['worker', 'vehicle']) {

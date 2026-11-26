@@ -16,3 +16,13 @@ export function resourceLabel(
 }
 
 export { formatApiError as errorText } from '../../shared/api/errors';
+
+/** A worker or vehicle that cannot be booked for the chosen dates (inactive, out of service, booked). */
+export function resourceUnavailable(item: { issues: string[]; conflicts?: unknown[] }) {
+  return item.issues.length > 0 || (item.conflicts?.length ?? 0) > 0;
+}
+
+/** Available resources first, unavailable ones after, keeping each group's order. */
+export function availableFirst<T extends { issues: string[]; conflicts?: unknown[] }>(items: T[]) {
+  return [...items.filter((i) => !resourceUnavailable(i)), ...items.filter(resourceUnavailable)];
+}

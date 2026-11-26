@@ -22,6 +22,8 @@ export function useJobForm({
   const [error, setError] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [conflict, setConflict] = useState(false);
+  // Every reason, in order, for the banner (a field can have more than one).
+  const [problems, setProblems] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const monthlyScheduled = record?.hireType === 'monthly' && record.state === 'scheduled';
   const canSchedule = permissions.includes('jobs.schedule');
@@ -100,6 +102,7 @@ export function useJobForm({
       if (values.vehicleIds.length > 30) next.vehicleIds = 'Select no more than 30 vehicles.';
     }
     setErrors(next);
+    setProblems(Object.values(next));
     setError('');
     setConflict(false);
     if (Object.keys(next).length) {
@@ -160,9 +163,14 @@ export function useJobForm({
       );
     } catch (e) {
       setError(e instanceof ApiError ? e.message : errorText(e));
+      setProblems(e instanceof ApiError ? e.fields.map((f) => f.message) : []);
       if (e instanceof ApiError) {
-        setErrors(Object.fromEntries(e.fields.map((f) => [f.field, f.message])));
-        setConflict(e.status === 409);
+        const byField: Record<string, string> = {};
+        for (const f of e.fields)
+          byField[f.field] = byField[f.field] ? byField[f.field] + ' ' + f.message : f.message;
+        setErrors(byField);
+        // Only a stale-version clash (no field reasons) needs reloading the job.
+        setConflict(e.status === 409 && !e.fields.length);
         if ([401, 403].includes(e.status)) onAccessError(e);
       }
       requestAnimationFrame(() => alert.current?.focus());
@@ -175,6 +183,7 @@ export function useJobForm({
     setValues(jobFormValues(next));
     setError('');
     setErrors({});
+    setProblems([]);
     setConflict(false);
   }
   return {
@@ -183,6 +192,7 @@ export function useJobForm({
     fieldProps,
     issue,
     errors,
+    problems,
     error,
     conflict,
     busy,

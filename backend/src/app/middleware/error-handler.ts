@@ -12,7 +12,12 @@ export const errorHandler: ErrorRequestHandler = (
       error: 'Invalid input.',
       fields: err.issues.map((i) => ({ field: i.path.join('.'), message: i.message })),
     });
-  if (err instanceof HttpError) return res.status(err.status).json({ error: err.message });
+  if (err instanceof HttpError)
+    return res
+      .status(err.status)
+      .json(
+        err.fields.length ? { error: err.message, fields: err.fields } : { error: err.message },
+      );
   const code = (err as { code?: string })?.code;
   if (code === '23505') {
     const constraint = (err as { constraint?: string }).constraint;

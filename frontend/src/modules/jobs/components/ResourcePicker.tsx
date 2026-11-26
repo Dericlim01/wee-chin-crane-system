@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { api } from '../../../shared/api/client';
 import { validJobDate } from '../job-dates';
 import { Assignment, JobResource } from '../jobs.types';
-import { errorText, iso, resourceLabel } from '../jobs.utils';
+import { availableFirst, errorText, iso, resourceLabel } from '../jobs.utils';
 import { ResourceSearch } from './ResourceSearch';
 export type ResourcePickerProps = {
   kind: 'worker' | 'vehicle';
@@ -72,7 +72,7 @@ export function ResourcePicker({
         hasMore = r.items.length === 20;
         if (!hasMore) break;
       }
-      setResources(items);
+      setResources(availableFirst(items));
       setHasMore(hasMore);
       setResourceNames((n) => ({
         ...n,

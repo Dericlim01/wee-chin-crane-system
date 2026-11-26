@@ -45,6 +45,7 @@ export type Job = {
   state: string;
   version?: number;
   cancellationReason?: string;
+  cancelledAt?: string | null;
   workers: Assignment[];
   vehicles: Assignment[];
   workerOthers?: boolean;

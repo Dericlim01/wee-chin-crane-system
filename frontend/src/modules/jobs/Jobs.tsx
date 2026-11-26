@@ -108,25 +108,28 @@ export function Jobs({
   if (mode)
     return (
       <div className="jobs-page">
-        <section className="jobs-hero">
-          <span className="jobs-hero-icon">
-            <JobIcon name="calendar" />
-          </span>
-          <div>
-            <span className="eyebrow">WEE CHIN / COMPANY OPERATIONS</span>
-            <h1>
-              {mode === 'create'
-                ? 'Create a job'
-                : mode === 'schedule'
-                  ? 'Schedule a job'
-                  : mode === 'cancel'
-                    ? 'Cancel a job'
-                    : 'Edit a job'}
-            </h1>
-            <p>Plan customer work, dates and the team assigned to site.</p>
-          </div>
-          <FleetLandscape className="jobs-hero-art" />
-        </section>
+        {/* Existing jobs already show the page title from the app shell; only Create has its own header. */}
+        {!record && (
+          <section className="jobs-hero">
+            <span className="jobs-hero-icon">
+              <JobIcon name="calendar" />
+            </span>
+            <div>
+              <span className="eyebrow">WEE CHIN / COMPANY OPERATIONS</span>
+              <h1>
+                {mode === 'create'
+                  ? 'Create a job'
+                  : mode === 'schedule'
+                    ? 'Schedule a job'
+                    : mode === 'cancel'
+                      ? 'Cancel a job'
+                      : 'Edit a job'}
+              </h1>
+              <p>Plan customer work, dates and the team assigned to site.</p>
+            </div>
+            <FleetLandscape className="jobs-hero-art" />
+          </section>
+        )}
         <JobForm
           key={mode}
           record={record}
