@@ -41,3 +41,7 @@ COPY deploy/nginx/default.conf /etc/nginx/templates/default.conf.template
 COPY deploy/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY --chmod=755 deploy/nginx/05-create-template-dir.sh /docker-entrypoint.d/05-create-template-dir.sh
 USER 101
+
+# Same web image, but plain HTTP for a server whose own Nginx handles HTTPS.
+FROM web AS web-proxied
+COPY deploy/nginx/behind-proxy.conf /etc/nginx/templates/default.conf.template

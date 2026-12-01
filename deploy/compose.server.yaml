@@ -1,0 +1,103 @@
+# One server, behind its own Nginx. Run one copy per environment (UAT, live), each with
+# its own env file. See docs/server-setup.md. This file stands alone: do not merge it
+# with compose.yaml.
+name: ${COMPOSE_PROJECT_NAME:?Set COMPOSE_PROJECT_NAME}
+
+x-logging: &bounded-logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-api-env: &api-env
+  NODE_ENV: production
+  DATABASE_URL: postgres://fleet:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/fleet
+  SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET}
+  APP_ORIGIN: ${APP_ORIGIN:?Set the exact HTTPS address users open}
+
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    logging: *bounded-logs
+    environment:
+      POSTGRES_DB: fleet
+      POSTGRES_USER: fleet
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1 waits for the real server, not the temporary one used on first start.
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U fleet -d fleet"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    security_opt: [no-new-privileges:true]
+
+  migrate:
+    image: fleet-api:${RELEASE_TAG:?Set RELEASE_TAG}
+    pull_policy: never
+    command: [node, dist/server/migrate.js]
+    environment: *api-env
+    logging: *bounded-logs
+    depends_on:
+      db: {condition: service_healthy}
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+
+  api:
+    image: fleet-api:${RELEASE_TAG:?Set RELEASE_TAG}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: api
+      args: {RELEASE_REVISION: "${RELEASE_TAG:?Set RELEASE_TAG}"}
+    restart: unless-stopped
+    environment: *api-env
+    logging: *bounded-logs
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+
+  web:
+    image: fleet-web:${RELEASE_TAG:?Set RELEASE_TAG}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: web-proxied
+      args: {RELEASE_REVISION: "${RELEASE_TAG:?Set RELEASE_TAG}"}
+    restart: unless-stopped
+    # Loopback only: the server's Nginx is the one public entrance.
+    ports:
+      - "127.0.0.1:${WEB_PORT:?Set the local port for this environment}:8000"
+    environment:
+      FLEET_HOSTNAME: ${FLEET_HOSTNAME:?Set the hostname users open}
+      NGINX_ENVSUBST_FILTER: ^FLEET_HOSTNAME$$
+      NGINX_ENVSUBST_OUTPUT_DIR: /tmp/conf.d
+    logging: *bounded-logs
+    depends_on:
+      # restart: Nginx looks up the API's address once, so restart it when Compose replaces the API.
+      api: {condition: service_healthy, restart: true}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8080/health]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+
+volumes:
+  database:
+    # Created by hand, so "docker compose down -v" cannot delete it.
+    external: true
+    name: ${DB_VOLUME_NAME:?Set this environment's database volume name}
